@@ -27,6 +27,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-family:'Arimo',Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:0}
 .consent input{width:auto;margin-top:3px;accent-color:var(--poppy)}
 .consent a{color:inherit}
+.gift{color:var(--ink);font-size:14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 button{appearance:none;border:0;background:none;padding:6px 0;justify-self:start;display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:17px;color:var(--ink);cursor:pointer}
 button::before{content:"";width:26px;height:1px;background:currentColor;transition:width .35s}
@@ -62,8 +63,10 @@ a.back::before{content:"";width:26px;height:1px;background:currentColor}
         <option>Brunch de Autora · Domingo 10 de enero</option>
         <option>Cena Clandestina con Magia · Sábado 27 de febrero</option>
       </select></div>
-    <div class="f"><label for="alergias">¿Alergias alimenticias?</label><textarea id="alergias" name="alergias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
-    <div class="f"><label for="intolerancias">¿Intolerancias alimenticias?</label><textarea id="intolerancias" name="intolerancias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
+    <label class="consent gift"><input type="checkbox" id="regalo"><span>Es un regalo</span></label>
+    <div class="f" id="para-wrap" hidden><label for="para">¿Para quién es? <small>(su nombre, para la tarjeta)</small></label><input id="para" name="para"></div>
+    <div class="f"><label for="alergias">¿Alergias alimenticias? <small id="quien-a"></small></label><textarea id="alergias" name="alergias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
+    <div class="f"><label for="intolerancias">¿Intolerancias alimenticias? <small id="quien-i"></small></label><textarea id="intolerancias" name="intolerancias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Elena Rocha use estos datos solo para preparar mi experiencia, según la <a href="/#legal" target="_blank" rel="noopener">política de privacidad</a></span></label>
     <button type="submit">Enviar</button>
@@ -89,6 +92,11 @@ a.back::before{content:"";width:26px;height:1px;background:currentColor}
     sel.value = m; document.getElementById('mesa-wrap').hidden = true;
     var mn = document.getElementById('mesa-name'); mn.textContent = m; mn.hidden = false;
   }
+  var rg = document.getElementById('regalo');
+  rg.addEventListener('change', function () {
+    document.getElementById('para-wrap').hidden = !rg.checked;
+    document.getElementById('quien-a').textContent = document.getElementById('quien-i').textContent = rg.checked ? '(de quien va a venir)' : '';
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (f.botcheck.checked) return;
@@ -97,8 +105,8 @@ a.back::before{content:"";width:26px;height:1px;background:currentColor}
     if (!document.getElementById('ok').checked) { msg.className = 'msg err'; msg.textContent = 'Necesito que aceptes la política de privacidad'; return; }
     var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: KEY, subject: 'Reserva · ' + f.mesa.value + ' · ' + f.nombre.value.trim(), from_name: 'Web elenarocha.es', replyto: f.email.value.trim(),
-        Nombre: f.nombre.value.trim(), Email: f.email.value.trim(), Mesa: f.mesa.value, 'Alergias alimenticias': f.alergias.value.trim(), 'Intolerancias alimenticias': f.intolerancias.value.trim(), botcheck: '' }) })
+      body: JSON.stringify({ access_key: KEY, subject: (rg.checked ? 'Reserva REGALO · ' : 'Reserva · ') + f.mesa.value + ' · ' + f.nombre.value.trim(), from_name: 'Web elenarocha.es', replyto: f.email.value.trim(),
+        Nombre: f.nombre.value.trim(), Email: f.email.value.trim(), Mesa: f.mesa.value, Regalo: rg.checked ? 'Sí, para ' + (f.para.value.trim() || '(sin nombre)') : 'No', 'Alergias alimenticias': f.alergias.value.trim(), 'Intolerancias alimenticias': f.intolerancias.value.trim(), botcheck: '' }) })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (!d.success) throw 0; f.hidden = true; document.getElementById('done').hidden = false; })
       .catch(function () { msg.className = 'msg err'; msg.innerHTML = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });

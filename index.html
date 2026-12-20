@@ -305,6 +305,21 @@ img { max-width: 100%; display: block; }
 .lc-time { margin: 0 !important; font-family: var(--display) !important; font-size: 14px !important; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .lc-note { margin-top: 10px !important; font-size: 14px !important; color: var(--muted); }
 .mr-date { margin: 2px 0 0; font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--poppy); }
+.lh-when { display: grid; gap: 6px; padding: 14px 0 2px; border-top: 1px solid var(--line); width: 100%; max-width: 380px; }
+.lh-day { margin: 0; font-family: var(--display); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.lh-price, .lc-price { margin: 0; font-size: 14px; color: var(--muted); }
+.lh-price b, .lc-price b { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--ink); margin-right: 4px; }
+.lc-price { margin-top: 6px !important; }
+.lh-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+.lh-acts .cta { margin-top: 0; font-size: 17px; }
+.cta-soft { color: var(--muted); }
+.lq-top { padding: clamp(28px, 3.5vw, 48px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lgift { padding: clamp(32px, 4vw, 56px); background: var(--ink); color: var(--paper); display: grid; gap: 14px; justify-items: start; }
+.lgift .lbl { margin: 0; color: #e9a497; }
+.lgift h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; text-wrap: balance; }
+.lgift p:not(.lbl) { margin: 0; max-width: 52ch; font-size: 15px; line-height: 1.7; color: #e6ddd2; }
+.lgift .cta { color: var(--paper); font-size: 17px; margin: 0; }
+.lgift .cta:hover { color: #f08a7c; }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lo li { border-bottom: 1px solid var(--line); }
 .lo a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; transition: color .2s; }
@@ -768,7 +783,7 @@ img { max-width: 100%; display: block; }
 (function () {
   // ---- SIÉNTATE A LA MESA. Para cambiar fotos, edita "fotos": ruta de imagen o null (hueco vacío). La primera es la foto grande.
   var M = [
-    { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h' }], cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
+    { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h' }], price: '65 €', priceNote: 'por persona · cinco pases', gift: { until: '2027-01-06T23:59:00+01:00', kicker: 'Para regalar estas Navidades', title: 'Regala una mañana sin prisas', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues en Reyes' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
       tagline: 'Una pequeña resistencia a las prisas del mundo',
       short: 'Una mesa compartida donde el tiempo se detiene. Cinco pases de cocina artesana para disfrutar sin reloj',
       pillars: [['Cinco pases', 'Cocina de autora, artesana, local y de temporada'], ['Una mesa compartida', 'Un grupo pequeño de personas que llegan sin conocerse y se van conversando'], ['Sin reloj', 'La última vez estaba previsto acabar a las 13:00. Nadie se levantó hasta las tres'], ['Déjate cuidar', 'Tú solo tienes que sentarte. Del resto me ocupo yo']],
@@ -898,13 +913,23 @@ img { max-width: 100%; display: block; }
     var fotos = p.fotos.filter(Boolean), f0 = fotos[0];
     var wa = 'https://wa.me/34634546338?text=' + encodeURIComponent('Hola Elena, quiero que me avises cuando abras la próxima ' + p.name);
     var others = M.filter(function (x) { return x.id !== id; });
+    var ND = nextDates(p), GIFT = ND.length && p.gift && new Date(p.gift.until).getTime() > Date.now() ? p.gift : null;
+    var QUOTES = p.quotes ? '<section class="lq' + (ND.length ? ' lq-top' : '') + '">' + p.quotes.map(function (q, k) {
+          return '<figure' + (k && !ND.length ? ' class="m-off"' : '') + '><blockquote>«' + esc(q[0]) + '»</blockquote><figcaption class="lbl">' + esc(q[1]) + '</figcaption></figure>'; }).join('') + '</section>'
+        : (p.line ? '<section class="lq"><figure><blockquote class="line">' + esc(p.line) + '</blockquote></figure></section>' : '');
     var html =
       '<section class="lh' + (p.video && VD[p.video] === '9 / 16' ? ' vert' : '') + '">' +
         '<div class="lh-img"' + (p.video && VD[p.video] && VD[p.video] !== '9 / 16' ? ' style="aspect-ratio:' + VD[p.video] + '"' : '') + '>' + (p.video ? '<video src="' + p.video + '" poster="' + p.video.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de ' + esc(p.name) + '"></video>' + '<button type="button" class="snd" aria-pressed="false"><i aria-hidden="true"></i><span>Sonido</span></button>' : '<img src="' + f0 + '" alt="' + esc((p.alts && p.alts[0]) || p.name) + '">') + '</div>' +
         '<div class="lh-txt">' +
           '<h1>' + esc(p.name) + '</h1><p class="lh-tag">' + esc(p.tagline) + '</p>' +
-          '<button type="button" class="cta lh-go">Quiero mi sitio</button></div>' +
+          (ND.length ?
+            '<div class="lh-when"><p class="lh-day">' + esc(ND[0].day) + ' · ' + esc(ND[0].time) + '</p>' +
+            (p.price ? '<p class="lh-price"><b>' + esc(p.price) + '</b> ' + esc(p.priceNote || '') + '</p>' : '') + '</div>' +
+            '<div class="lh-acts"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Reserva tu sitio</a>' +
+            (GIFT ? '<button type="button" class="cta cta-soft lh-gift">Regálalo</button>' : '') + '</div>'
+          : '<button type="button" class="cta lh-go">Quiero mi sitio</button>') + '</div>' +
       '</section>' +
+      (ND.length ? QUOTES : '') +
       '<section class="lb"><p class="lb-desc">' + esc(p.desc) + '</p><p class="lb-short">' + esc(p.short) + '</p></section>' +
       '<section class="lp" aria-label="Qué vas a vivir"><p class="lbl">Qué vas a vivir</p><ul>' +
         p.pillars.map(function (x) { return '<li><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>'; }).join('') +
@@ -914,16 +939,17 @@ img { max-width: 100%; display: block; }
           if (/\.mp4$/.test(f)) { var d = VD[f]; return '<figure class="shot shot-v"' + (d ? ' style="aspect-ratio:' + d + '"' : '') + '><video src="' + f + '" poster="' + f.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de ' + esc(p.name) + '"></video></figure>'; }
           var k = fotos.indexOf(f); return '<figure class="shot shot-nat"><img src="' + f + '" alt="' + esc((p.alts && p.alts[k]) || p.name) + '" loading="lazy" draggable="false"></figure>'; }).join('') +
       '</div></section>' : '') +
-      (p.quotes ? '<section class="lq">' + p.quotes.map(function (q, k) {
-          return '<figure' + (k ? ' class="m-off"' : '') + '><blockquote>«' + esc(q[0]) + '»</blockquote><figcaption class="lbl">' + esc(q[1]) + '</figcaption></figure>'; }).join('') + '</section>'
-        : (p.line ? '<section class="lq"><figure><blockquote class="line">' + esc(p.line) + '</blockquote></figure></section>' : '')) +
-      '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' +
+      (ND.length ? '' : QUOTES) +
+      (GIFT ? '<section class="lgift" id="mesa-regalo"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
+        '<div class="lc-act"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
+      '<section class="lw' + (ND.length ? '' : ' m-off') + '"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' +
       (nextDates(p).length ?
       '<section class="lc lc-on" id="mesa-cita">' +
         '<p class="lbl">' + (nextDates(p).length > 1 ? 'Próximas fechas' : 'Próxima fecha') + '</p>' +
         nextDates(p).map(function (d) {
           return '<div class="lc-date">' + (d.title ? '<p class="lc-ti">' + esc(d.title) + '</p>' : '') +
             '<h2>' + esc(d.day) + '</h2><p class="lc-time">' + esc(d.time) + '</p>' +
+            (p.price ? '<p class="lc-price"><b>' + esc(p.price) + '</b> ' + esc(p.priceNote || '') + '</p>' : '') +
             '<div class="lc-act"><a class="cta" href="' + d.buy + '" target="_blank" rel="noopener">Reserva tu sitio</a></div></div>'; }).join('') +
         '<p class="lc-note">Son mesas pequeñas, con plazas limitadas. Al reservar te pediré lo que necesito saber para cuidarte bien</p>' +
       '</section>'
@@ -948,7 +974,8 @@ img { max-width: 100%; display: block; }
       if (on) { var q = sv.play(); if (q && q.catch) q.catch(function () {}); }
       sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.querySelector('span').textContent = on ? 'Silenciar' : 'Sonido';
     });
-    el.querySelector('.lh-go').addEventListener('click', function () { document.getElementById('mesa-cita').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    var lg = el.querySelector('.lh-gift'); if (lg) lg.addEventListener('click', function () { document.getElementById('mesa-regalo').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    if (el.querySelector('.lh-go')) el.querySelector('.lh-go').addEventListener('click', function () { document.getElementById('mesa-cita').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
   // EXPERIENCIAS: franjas horizontales
