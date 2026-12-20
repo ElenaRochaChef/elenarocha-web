@@ -20,3 +20,10 @@ RewriteRule ^ https://elenarocha.es%{REQUEST_URI} [L,R=301]
   ExpiresByType video/mp4 "access plus 30 days"
 </IfModule>
 Options -Indexes
+
+# Que el navegador compruebe siempre si hay una versión nueva de las páginas
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
