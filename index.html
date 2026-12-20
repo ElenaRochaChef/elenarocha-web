@@ -992,7 +992,7 @@ img { max-width: 100%; display: block; }
           var k = fotos.indexOf(f); return '<figure class="shot shot-nat"><img src="' + f + '" alt="' + esc((p.alts && p.alts[k]) || p.name) + '" loading="lazy" draggable="false"></figure>'; }).join('') +
       '</div></section>' : '') +
       (ND.length ? '' : QUOTES) +
-      (GIFT ? '<section class="lgift" id="mesa-regalo"><img class="lgift-img" src="img/ilu-regalo.webp" alt="" loading="lazy"><div class="lgift-t"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
+      (GIFT ? '<section class="lgift" id="mesa-regalo"><img class="lgift-img" src="img/ilu-regalo.webp" alt="" loading="lazy"><div class="lgift-t"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text.replace('{fiesta}', Date.now() < new Date('2026-12-26T00:00:00+01:00').getTime() ? 'Reyes o Papá Noel' : 'Reyes')) + '</p>' +
         '<a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
       (ND.length ? '' : '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>') +
       (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
