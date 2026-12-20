@@ -314,12 +314,14 @@ img { max-width: 100%; display: block; }
 .lh-acts .cta { margin-top: 0; font-size: 17px; }
 .cta-soft { color: var(--muted); }
 .lq-top { padding: clamp(28px, 3.5vw, 48px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.lgift { padding: clamp(32px, 4vw, 56px); background: var(--ink); color: var(--paper); display: grid; gap: 14px; justify-items: start; }
-.lgift .lbl { margin: 0; color: #e9a497; }
-.lgift h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; text-wrap: balance; }
-.lgift p:not(.lbl) { margin: 0; max-width: 52ch; font-size: 15px; line-height: 1.7; color: #e6ddd2; }
-.lgift .cta { color: var(--paper); font-size: 17px; margin: 0; }
-.lgift .cta:hover { color: #f08a7c; }
+.lgift { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; max-width: 860px; margin-inline: auto; padding: clamp(20px, 3vw, 36px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lgift-img { width: 100%; height: auto; display: block; }
+.lgift-t { display: grid; gap: 10px; justify-items: start; }
+.lgift .lbl { margin: 0; color: var(--poppy); }
+.lgift h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.08; text-wrap: balance; }
+.lgift-t p:not(.lbl) { margin: 0; max-width: 46ch; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+.lgift .cta { font-size: 17px; margin: 4px 0 0; }
+@media (max-width: 640px) { .lgift { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .lgift-img { max-width: 220px; } .lgift-t { justify-items: center; } }
 /* página de ventas: sin salidas */
 #v-land.sales .side nav, #v-land.sales .side .menu-btn, #v-land.sales .lo { display: none !important; }
 /* testimonios con la línea roja */
@@ -990,8 +992,8 @@ img { max-width: 100%; display: block; }
           var k = fotos.indexOf(f); return '<figure class="shot shot-nat"><img src="' + f + '" alt="' + esc((p.alts && p.alts[k]) || p.name) + '" loading="lazy" draggable="false"></figure>'; }).join('') +
       '</div></section>' : '') +
       (ND.length ? '' : QUOTES) +
-      (GIFT ? '<section class="lgift" id="mesa-regalo"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
-        '<div class="lc-act"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
+      (GIFT ? '<section class="lgift" id="mesa-regalo"><img class="lgift-img" src="img/ilu-regalo.webp" alt="" loading="lazy"><div class="lgift-t"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
+        '<a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
       (ND.length ? '' : '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>') +
       (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
       (nextDates(p).length ?
