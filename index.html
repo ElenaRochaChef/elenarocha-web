@@ -607,8 +607,11 @@ img { max-width: 100%; display: block; }
   #v-land.sales .lb-desc { display: block; }
   #v-land.sales .lb-short { display: none; }
   .lb.lb-ph .lb-img { order: -1; }
-  .lb.lb-tri .lb-img { order: -1; margin-inline: 0; aspect-ratio: 4 / 5; }
-  .lb.lb-tri .lb-t { grid-row: auto; }
+  .lb.lb-tri { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+  .lb.lb-tri .lb-t { grid-row: auto; grid-column: auto; }
+  .lb.lb-tri .lb-img { margin-inline: 0; }
+  .lb.lb-tri .lb-img1 { aspect-ratio: 4 / 3; }
+  .lb.lb-tri .lb-img2 { aspect-ratio: 4 / 5; }
   #v-land.sales .lb p { font-size: 19px; line-height: 1.5; }
   .lp-ic-on ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .lp-ic-on li { background: var(--card); padding: 14px 12px 16px; display: grid; justify-items: center; text-align: center; align-content: start; }
@@ -900,7 +903,7 @@ img { max-width: 100%; display: block; }
       fotos: ['img/campo-01.webp', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-04.webp', 'img/campo-05.webp', 'img/campo-06.webp', 'img/campo-07.webp', 'img/campo-08.webp', 'img/campo-09.webp', 'img/campo-10.webp'], video: 'img/campo-v-mesa.mp4',
       alts: ['Mesa con sillas de madera entre olivos', 'Mesa vestida con servilletas de remolacha pintada', 'Sillas de madera entre la hierba alta', 'Elena preparando la mesa en el campo', 'Cocinando bajo los olivos', 'Bizcochos con flores comestibles', 'Sirviendo café en la mesa', 'Comensales a la mesa en el olivar', 'Sobremesa bajo un olivo', 'Flores amarillas en el olivar'],
       gallery: ['img/campo-04.webp', 'img/campo-v-sillas.mp4', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-v-encaje.mp4', 'img/campo-05.webp', 'img/campo-v-camino.mp4', 'img/campo-08.webp', 'img/campo-06.webp', 'img/campo-v-manos.mp4', 'img/campo-07.webp', 'img/campo-01.webp', 'img/campo-video.mp4', 'img/campo-09.webp', 'img/campo-10.webp'] },
-    { id: 'cena-clandestina', name: 'Cena Clandestina', dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina *con Magia*', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '150 €', priceNote: 'por persona · siete pases y espectáculo', seats: 'Solo 14 sitios', gift: { img: 'img/ilu-regalo-magia.webp', until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche de magia', cta: 'Regalar la Cena Clandestina', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
+    { id: 'cena-clandestina', name: 'Cena Clandestina', dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina *con Magia*', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '150 €', priceNote: 'por persona · siete pases y espectáculo', seats: 'Solo 14 sitios', gift: { img: 'img/ilu-regalo-magia.webp', until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche inolvidable', cta: 'Regalar Cena Clandestina con Magia', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
       tagline: 'Una noche donde lo imposible sucede a escasos centímetros',
       short: 'Siete pases de autora y el nuevo espectáculo de magia de cerca de Sergio Barquilla. La mesa se convierte en escenario',
       pillars: [["Siete pases de autora", "Un menú creado para esta noche, que dialoga con cada momento del espectáculo y no se volverá a servir"], ["Magia a un palmo", "El nuevo espectáculo de magia de cerca de *Sergio Barquilla*, sucediendo en tu mesa, entre tus manos y tu plato"], ["Una velada íntima", "Pocas personas alrededor de una sola mesa, para que nada se pierda y todo se sienta cerca"], ["Una puesta en escena", "Luz, música, mesa vestida y un lugar secreto. Cada detalle está pensado para que entres en otro mundo"]],
