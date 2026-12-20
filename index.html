@@ -967,7 +967,7 @@ img { max-width: 100%; display: block; }
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">' + (ND.length ? '¿Qué vas a vivir el ' + esc(ND[0].day.charAt(0).toLowerCase() + ND[0].day.slice(1)) + '?' : 'Qué vas a vivir') + '</p><ul>' +
         p.pillars.map(function (x, k) { var ic = p.icons && p.icons[k]; return '<li>' + (ic ? '<img class="lp-ic" src="img/ilu-' + ic + '.webp" alt="" loading="lazy">' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>'; }).join('') +
       '</ul></section>' +
-      (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a>' + (p.price ? '<span>' + esc(p.price) + '</span>' : '') + '</div>' : '') +
+      (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a></div>' : '') +
       ((p.gallery || fotos.length > 1) ? '<section class="lg" aria-label="Fotos"><div class="track" tabindex="0">' +
         (p.gallery || fotos.slice(1)).map(function (f) {
           if (/\.mp4$/.test(f)) { var d = VD[f]; return '<figure class="shot shot-v"' + (d ? ' style="aspect-ratio:' + d + '"' : '') + '><video src="' + f + '" poster="' + f.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de ' + esc(p.name) + '"></video></figure>'; }
