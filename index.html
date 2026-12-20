@@ -392,7 +392,7 @@ img { max-width: 100%; display: block; }
 .lb.lb-tri { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 3.5vw, 56px); align-items: stretch; }
 .lb-tri .lb-t { align-self: center; display: grid; gap: .8em; }
 .lb-tri p { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; }
-.lb-tri .lb-img { min-height: 0; aspect-ratio: 3 / 4; }
+.lb-tri .lb-img { min-height: 0; aspect-ratio: 3 / 4; margin-inline: -2px; }
 .lb-img1 img { object-position: 50% 50%; }
 @media (max-width: 800px) { .lb.lb-tri { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; } .lb-tri .lb-t { grid-column: 1 / -1; grid-row: 1; } }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -606,6 +606,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 800px) {
   #v-land.sales .lb-desc { display: block; }
   #v-land.sales .lb-short { display: none; }
+  .lb.lb-ph .lb-img { order: -1; }
+  .lb.lb-tri .lb-img { order: -1; margin-inline: 0; aspect-ratio: 4 / 5; }
+  .lb.lb-tri .lb-t { grid-row: auto; }
   #v-land.sales .lb p { font-size: 19px; line-height: 1.5; }
   .lp-ic-on ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .lp-ic-on li { background: var(--card); padding: 14px 12px 16px; display: grid; justify-items: center; text-align: center; align-content: start; }
@@ -905,7 +908,7 @@ img { max-width: 100%; display: block; }
       icons: ['c-plato', 'c-magia', 'c-mesa', 'c-escena'], artist: { img: 'img/sergio-cartas.webp', alt: 'Sergio Barquilla haciendo volar una baraja de cartas entre sus manos', kicker: 'La magia', name: 'Sergio Barquilla', text: 'Mago especializado en magia de cerca. En esta cena estrena su nuevo espectáculo, creado para suceder entre plato y plato, a un palmo de tus manos', line: 'Lo imposible, servido en tu mesa' }, descPhoto: 'img/cena-01.webp', descPhoto2: 'img/sergio-cartas.webp', descAlt2: 'Sergio Barquilla haciendo volar una baraja de cartas', descAlt: 'Pato con lombarda y gotas de frambuesa', endPhoto: 'img/cena-05.webp', faq: [["¿Qué incluye?", "Un menú de autora de siete pases creado para esta noche y el nuevo espectáculo de magia de cerca de *Sergio Barquilla*, que sucede en la propia mesa, a un palmo de tu plato. Y lo que no cabe en una carta: una noche para dejarte sorprender, dejarte cuidar y no tener que hacer nada más que disfrutar"], ["¿Cuánto dura?", "Empezamos a las 20:00. Calcula unas tres horas, entre pase y pase, entre truco y truco, y la sobremesa"], ["¿Dónde es?", "Es una cena clandestina. Te enviaré la ubicación exacta un día antes, y descubrirla también forma parte de la experiencia"], ["¿Puedo ir sola o solo?", "Claro. Siempre viene alguien sola o solo. Es una mesa compartida pensada para llegar sin conocerse, y muchas personas que vienen solas se van con conversaciones pendientes"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Si cancelas con más de dos semanas de antelación, te devuelvo el importe íntegro. Si cancelas entre dos semanas y tres días antes, te devuelvo el 50 %. A partir de los tres días previos ya no es posible devolver el importe, porque para entonces el producto está comprado y la mesa preparada para ti. En cualquier caso, escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]],
       line: 'Y la mesa se convierte en escenario',
       desc: 'Una cena escénica donde la alta cocina y la prestidigitación se encuentran para crear una experiencia que va mucho más allá de sentarse a comer. Un menú de autora de siete pases que dialoga, plato a plato, con el nuevo espectáculo de magia de cerca de *Sergio Barquilla*|Una velada íntima y única, para muy pocas personas, donde los sentidos se despiertan, lo imposible sucede a escasos centímetros y la mesa se convierte en escenario',
-      fotos: ['img/cena-01.webp', 'img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'], small: true, video: 'img/cena-video.mp4', gallery: ['img/cena-01.webp', 'img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'],
+      fotos: ['img/cena-01.webp', 'img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'], small: true, video: 'img/cena-video.mp4', gallery: ['img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'],
       alts: ['Pato con lombarda y gotas de frambuesa', 'Plato con servilleta y cubiertos dorados', 'Quesos con uvas', 'Mesa preparada entre flores', 'Escultura con glicinias en la sala'] }
   ];
 
