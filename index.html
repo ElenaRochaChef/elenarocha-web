@@ -323,8 +323,8 @@ img { max-width: 100%; display: block; }
 /* página de ventas: sin salidas */
 #v-land.sales .side nav, #v-land.sales .side .menu-btn, #v-land.sales .lo { display: none !important; }
 /* testimonios con la línea roja */
-.lq-top figure { border-left: 2px solid var(--poppy); padding-left: clamp(18px, 2vw, 28px); }
-.lq-top { border-top: 1px solid var(--poppy); border-bottom: 1px solid var(--poppy); }
+.lq-top figure { border-left: 1px solid var(--ink); padding-left: clamp(18px, 2vw, 28px); }
+.lq-top { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 /* descripción */
 .lb.lb-wide { max-width: none; }
 .lb.lb-wide p { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.35; max-width: 34ch; }
@@ -337,6 +337,18 @@ img { max-width: 100%; display: block; }
 /* qué vas a vivir con dibujos */
 .lp-ic { width: 116px; height: 116px; display: block; margin: 0 0 10px -14px; }
 .lp-ic-on ul { border-top: 0; padding-top: 0; }
+.l-mid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: calc(-1 * clamp(10px, 2vw, 30px)); }
+.l-mid .cta { margin: 0; font-size: 19px; }
+.l-mid span { font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lfaq > .lbl { margin: 0 0 14px; color: var(--muted); }
+.lfaq details { border-top: 1px solid var(--line); }
+.lfaq details:last-child { border-bottom: 1px solid var(--line); }
+.lfaq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; transition: color .2s; }
+.lfaq summary::-webkit-details-marker { display: none; }
+.lfaq summary::after { content: "+"; font-family: var(--display); font-weight: 300; font-size: 22px; color: var(--muted); transition: transform .3s; flex: 0 0 auto; }
+.lfaq details[open] summary::after { transform: rotate(45deg); color: var(--poppy); }
+.lfaq summary:hover { color: var(--poppy); }
+.lfaq details p { margin: 0 0 20px; max-width: 60ch; font-size: 15px; line-height: 1.7; color: var(--soft, #4a3a40); }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lo li { border-bottom: 1px solid var(--line); }
 .lo a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; transition: color .2s; }
@@ -803,7 +815,7 @@ img { max-width: 100%; display: block; }
     { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h' }], price: '65 €', priceNote: 'por persona · cinco pases', gift: { until: '2027-01-06T23:59:00+01:00', kicker: 'Para regalar estas Navidades', title: 'Regala una mañana sin prisas', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues en Reyes' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
       tagline: 'Una pequeña resistencia a las prisas del mundo',
       short: 'Una mesa compartida donde el tiempo se detiene. Cinco pases de cocina artesana para disfrutar sin reloj',
-      icons: ['plato', 'mesa', 'reloj', 'cuidar'], descPhoto: 'img/brunch-05.webp', descAlt: 'Plato de cremas de colores con flores y una mano mojando pan',
+      icons: ['plato', 'mesa', 'reloj', 'cuidar'], faq: [["¿Qué incluye?", "Cinco pases de cocina de autora, artesana, local y de temporada, servidos en una mesa compartida y vestida para la ocasión"], ["¿Cuánto dura?", "Empezamos a las 11:30 y no hay reloj. Calcula unas dos horas, aunque la sobremesa suele alargarse"], ["¿Dónde es?", "Te enviaré la ubicación exacta al reservar"], ["¿Puedo ir sola o solo?", "Claro. Es una mesa compartida pensada para llegar sin conocerse. Muchas personas vienen solas y se van con conversación pendiente"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]], descPhoto: 'img/brunch-05.webp', descAlt: 'Plato de cremas de colores con flores y una mano mojando pan',
       pillars: [['Cinco pases', 'Cocina de autora, artesana, local y de temporada'], ['Una mesa compartida', 'Un grupo pequeño de personas que llegan sin conocerse y se van conversando'], ['Sin reloj', 'La última vez estaba previsto acabar a las 13:00. Nadie se levantó hasta las tres'], ['Déjate cuidar', 'Tú solo tienes que sentarte. Del resto me ocupo yo']],
       forwho: 'Para quien necesita una mañana sin obligaciones. Para regalar a alguien que se lo merece. Para conocer gente bonita alrededor de una mesa',
       quotes: [['El nivel de detalle es realmente conmovedor. Pocas veces puede vivirse una experiencia así', 'Cristina'], ['Lo tuvo todo: buen ambiente, buena conversación, buena compañía y mejor comida. Ha sido nuestra primera vez, pero no será la última', 'Víctor']],
@@ -953,6 +965,7 @@ img { max-width: 100%; display: block; }
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">Qué vas a vivir</p><ul>' +
         p.pillars.map(function (x, k) { var ic = p.icons && ICONS[p.icons[k]]; return '<li>' + (ic ? '<svg class="lp-ic" viewBox="0 0 120 120" aria-hidden="true">' + ic + '</svg>' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>'; }).join('') +
       '</ul></section>' +
+      (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a><span>' + esc(ND[0].day) + (p.price ? ' · ' + esc(p.price) : '') + '</span></div>' : '') +
       ((p.gallery || fotos.length > 1) ? '<section class="lg" aria-label="Fotos"><div class="track" tabindex="0">' +
         (p.gallery || fotos.slice(1)).map(function (f) {
           if (/\.mp4$/.test(f)) { var d = VD[f]; return '<figure class="shot shot-v"' + (d ? ' style="aspect-ratio:' + d + '"' : '') + '><video src="' + f + '" poster="' + f.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de ' + esc(p.name) + '"></video></figure>'; }
@@ -962,6 +975,7 @@ img { max-width: 100%; display: block; }
       (GIFT ? '<section class="lgift" id="mesa-regalo"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
         '<div class="lc-act"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
       '<section class="lw' + (ND.length ? '' : ' m-off') + '"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' +
+      (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
       (nextDates(p).length ?
       '<section class="lc lc-on" id="mesa-cita">' +
         '<p class="lbl">' + (nextDates(p).length > 1 ? 'Próximas fechas' : 'Próxima fecha') + '</p>' +
