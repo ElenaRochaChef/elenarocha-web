@@ -389,6 +389,12 @@ img { max-width: 100%; display: block; }
 .lb-img2 img { object-position: 0% 0%; }
 .lb-pair .lb-img:first-child img { object-position: 22% 50%; }
 @media (max-width: 800px) { .lb-pair .lb-img { aspect-ratio: 3 / 4; } }
+.lb.lb-tri { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 3.5vw, 56px); align-items: stretch; }
+.lb-tri .lb-t { align-self: center; display: grid; gap: .8em; }
+.lb-tri p { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; }
+.lb-tri .lb-img { min-height: 0; aspect-ratio: 3 / 4; }
+.lb-img1 img { object-position: 22% 50%; }
+@media (max-width: 800px) { .lb.lb-tri { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; } .lb-tri .lb-t { grid-column: 1 / -1; grid-row: 1; } }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lo li { border-bottom: 1px solid var(--line); }
 .lo a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; transition: color .2s; }
@@ -1004,7 +1010,7 @@ img { max-width: 100%; display: block; }
           : '<button type="button" class="cta lh-go">Quiero mi sitio</button>') + '</div>' +
       '</section>' +
       (ND.length ? QUOTES : '') +
-      '<section class="lb' + (p.descPhoto ? ' lb-ph' : ' lb-wide') + '"><div class="lb-t">' + p.desc.split('|').map(function (t) { return '<p class="lb-desc">' + rich(t) + '</p>'; }).join('') + '<p class="lb-short">' + esc(p.short) + '</p></div>' + (p.descPhoto ? (p.descPhoto2 ? '<div class="lb-pair">' : '') + '<figure class="lb-img"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' + (p.descPhoto2 ? '<figure class="lb-img lb-img2"><img src="' + p.descPhoto2 + '" alt="' + esc(p.descAlt2 || '') + '" loading="lazy"></figure></div>' : '') : '') + '</section>' +
+      '<section class="lb' + (p.descPhoto2 ? ' lb-tri' : (p.descPhoto ? ' lb-ph' : ' lb-wide')) + '">' + (p.descPhoto2 ? '<figure class="lb-img lb-img1"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' : '') + '<div class="lb-t">' + p.desc.split('|').map(function (t) { return '<p class="lb-desc">' + rich(t) + '</p>'; }).join('') + '<p class="lb-short">' + esc(p.short) + '</p></div>' + (p.descPhoto2 ? '<figure class="lb-img lb-img2"><img src="' + p.descPhoto2 + '" alt="' + esc(p.descAlt2 || '') + '" loading="lazy"></figure>' : (p.descPhoto ? '<figure class="lb-img"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' : '')) + '</section>' +
       (false && ND.length && p.artist ? '<section class="lart"><figure class="lart-img"><img src="' + p.artist.img + '" alt="' + esc(p.artist.alt) + '" loading="lazy"></figure><div class="lart-t"><p class="lbl">' + esc(p.artist.kicker) + '</p><h2>' + esc(p.artist.name) + '</h2><p>' + esc(p.artist.text) + '</p><p class="lart-line">' + esc(p.artist.line) + '</p></div></section>' : '') +
       (ND.length ? '<section class="lw lw-center"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' : '') +
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">' + (ND.length ? '¿Qué vas a vivir el ' + esc(ND[0].day.charAt(0).toLowerCase() + ND[0].day.slice(1)) + '?' : 'Qué vas a vivir') + '</p><ul>' +
