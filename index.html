@@ -1070,10 +1070,11 @@ img { max-width: 100%; display: block; }
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">' + (ND.length ? '¿Qué vas a vivir el ' + esc(ND[0].day.charAt(0).toLowerCase() + ND[0].day.slice(1)) + '?' : 'Qué vas a vivir') + '</p><ul>' +
         p.pillars.map(function (x, k) { var ic = p.icons && p.icons[k]; return '<li>' + (ic ? '<img class="lp-ic" src="img/ilu-' + ic + '.webp" alt="" loading="lazy" onerror="this.remove()">' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + rich(x[1]) + '</p></li>'; }).join('') +
       '</ul></section>' +
+      (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a></div>' : '') +
       (ND.length && p.who ? '<section class="lwho' + (p.who.people.length > 1 ? ' lwho-2' : '') + '"><p class="lbl lwho-k">' + esc(p.who.kicker) + '</p>' + (p.who.title ? '<h2 class="lwho-t">' + rich(p.who.title) + '</h2>' : '') + '<div class="lwho-g">' +
         p.who.people.map(function (x) { return '<article><figure><img src="' + x.img + '" alt="' + esc(x.alt) + '" loading="lazy"></figure><div class="lwho-tx"><h3>' + esc(x.name) + '</h3><p class="lbl lwho-r">' + esc(x.role) + '</p>' +
-          x.text.split('|').map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('') + (x.facts ? '<p class="lwho-f">' + esc(x.facts) + '</p>' : '') + '</div></article>'; }).join('') + '</div></section>' : '') +
-      (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a></div>' : '') +
+          x.text.split('|').map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('') + (x.facts ? '<p class="lwho-f">' + esc(x.facts) + '</p>' : '') + '</div></article>'; }).join('') + '</div></section>' +
+        '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">' + (p.who.people.length > 1 ? 'Quiero vivir la función' : 'Quiero que me cuides') + '</a></div>' : '') +
       ((p.gallery || fotos.length > 1) ? '<section class="lg" aria-label="Fotos"><div class="track" tabindex="0">' +
         (p.gallery || fotos.slice(1)).map(function (f) {
           if (/\.mp4$/.test(f)) { var d = VD[f]; return '<figure class="shot shot-v"' + (d ? ' style="aspect-ratio:' + d + '"' : '') + '><video src="' + f + '" poster="' + f.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de ' + esc(p.name) + '"></video></figure>'; }
