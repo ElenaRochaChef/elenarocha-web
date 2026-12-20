@@ -353,7 +353,10 @@ img { max-width: 100%; display: block; }
 .lfaq details[open] summary::after { transform: rotate(45deg); color: var(--poppy); }
 .lfaq summary:hover { color: var(--poppy); }
 .lfaq details p { margin: 0 0 20px; max-width: 60ch; font-size: 15px; line-height: 1.7; color: var(--soft, #4a3a40); }
+.red { font-style: normal; color: var(--poppy); }
+.lend .red { color: #f2a094; }
 .lh-ti { margin: 0; font-family: var(--serif); font-size: 21px; color: var(--ink); }
+.lh-seats { margin: 2px 0 0; font-family: var(--display); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .lh-place { margin: 0; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--poppy); }
 .lw-center { text-align: center; display: grid; justify-items: center; gap: 0; padding: clamp(10px, 2vw, 24px) 0; }
 .lw-center > .lbl { margin: 0 0 14px; }
@@ -862,14 +865,14 @@ img { max-width: 100%; display: block; }
       fotos: ['img/campo-01.webp', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-04.webp', 'img/campo-05.webp', 'img/campo-06.webp', 'img/campo-07.webp', 'img/campo-08.webp', 'img/campo-09.webp', 'img/campo-10.webp'], video: 'img/campo-v-mesa.mp4',
       alts: ['Mesa con sillas de madera entre olivos', 'Mesa vestida con servilletas de remolacha pintada', 'Sillas de madera entre la hierba alta', 'Elena preparando la mesa en el campo', 'Cocinando bajo los olivos', 'Bizcochos con flores comestibles', 'Sirviendo café en la mesa', 'Comensales a la mesa en el olivar', 'Sobremesa bajo un olivo', 'Flores amarillas en el olivar'],
       gallery: ['img/campo-04.webp', 'img/campo-v-sillas.mp4', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-v-encaje.mp4', 'img/campo-05.webp', 'img/campo-v-camino.mp4', 'img/campo-08.webp', 'img/campo-06.webp', 'img/campo-v-manos.mp4', 'img/campo-07.webp', 'img/campo-01.webp', 'img/campo-video.mp4', 'img/campo-09.webp', 'img/campo-10.webp'] },
-    { id: 'cena-clandestina', name: 'Cena Clandestina', dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina con Magia', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], gift: { until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche de magia', cta: 'Regalar la Cena Clandestina', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
-      tagline: 'Una cena escénica donde lo imposible sucede a escasos centímetros',
+    { id: 'cena-clandestina', name: 'Cena Clandestina', dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina *con Magia*', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '150 €', priceNote: 'por persona · siete pases y espectáculo', seats: 'Solo 14 sitios', gift: { until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche de magia', cta: 'Regalar la Cena Clandestina', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
+      tagline: 'Una noche donde lo imposible sucede a escasos centímetros',
       short: 'Siete pases de autora y el nuevo espectáculo de magia de cerca de Sergio Barquilla. La mesa se convierte en escenario',
-      pillars: [['Siete pases', 'Un menú de autora que dialoga con cada momento de la noche'], ['Magia de cerca', 'El nuevo espectáculo de Sergio Barquilla, a un palmo de tu plato'], ['Una velada íntima', 'Pocas personas, para que nada se pierda y todo se sienta cerca'], ['Los sentidos despiertos', 'Sabor, sorpresa y asombro en la misma mesa']],
-      forwho: 'Para celebrar algo especial. Para sorprender a quien quieres. Para regalarte una noche distinta a todas',
-      descPhoto: 'img/cena-01.webp', descAlt: 'Pato con lombarda y gotas de frambuesa', endPhoto: 'img/cena-05.webp', faq: [["¿Qué incluye?", "Un menú de autora de siete pases y el nuevo espectáculo de magia de cerca de Sergio Barquilla, que sucede en la propia mesa, a un palmo de tu plato. Y lo que no cabe en una carta: una noche para dejarte sorprender, dejarte cuidar y no tener que hacer nada más que disfrutar"], ["¿Cuánto dura?", "Empezamos a las 20:00. Calcula unas tres horas, entre pase y pase, entre truco y truco, y la sobremesa"], ["¿Dónde es?", "Es una cena clandestina. Te enviaré la ubicación exacta un día antes, y descubrirla también forma parte de la experiencia"], ["¿Puedo ir sola o solo?", "Claro. Siempre viene alguien sola o solo. Es una mesa compartida pensada para llegar sin conocerse, y muchas personas que vienen solas se van con conversaciones pendientes"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Si cancelas con más de dos semanas de antelación, te devuelvo el importe íntegro. Si cancelas entre dos semanas y tres días antes, te devuelvo el 50 %. A partir de los tres días previos ya no es posible devolver el importe, porque para entonces el producto está comprado y la mesa preparada para ti. En cualquier caso, escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]],
+      pillars: [["Siete pases de autora", "Un menú creado para esta noche, que dialoga con cada momento del espectáculo y no se volverá a servir"], ["Magia a un palmo", "El nuevo espectáculo de magia de cerca de *Sergio Barquilla*, sucediendo en tu mesa, entre tus manos y tu plato"], ["Una velada íntima", "Pocas personas alrededor de una sola mesa, para que nada se pierda y todo se sienta cerca"], ["Una puesta en escena", "Luz, música, mesa vestida y un lugar secreto. Cada detalle está pensado para que entres en otro mundo"]],
+      forwho: 'Para celebrar algo que merece ser recordado. Para sorprender a quien quieres con algo que no se puede comprar en ninguna tienda. Para regalarte una noche distinta a todas',
+      icons: ['c-plato', 'c-magia', 'c-mesa', 'c-escena'], descPhoto: 'img/cena-01.webp', descAlt: 'Pato con lombarda y gotas de frambuesa', endPhoto: 'img/cena-05.webp', faq: [["¿Qué incluye?", "Un menú de autora de siete pases creado para esta noche y el nuevo espectáculo de magia de cerca de *Sergio Barquilla*, que sucede en la propia mesa, a un palmo de tu plato. Y lo que no cabe en una carta: una noche para dejarte sorprender, dejarte cuidar y no tener que hacer nada más que disfrutar"], ["¿Cuánto dura?", "Empezamos a las 20:00. Calcula unas tres horas, entre pase y pase, entre truco y truco, y la sobremesa"], ["¿Dónde es?", "Es una cena clandestina. Te enviaré la ubicación exacta un día antes, y descubrirla también forma parte de la experiencia"], ["¿Puedo ir sola o solo?", "Claro. Siempre viene alguien sola o solo. Es una mesa compartida pensada para llegar sin conocerse, y muchas personas que vienen solas se van con conversaciones pendientes"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Si cancelas con más de dos semanas de antelación, te devuelvo el importe íntegro. Si cancelas entre dos semanas y tres días antes, te devuelvo el 50 %. A partir de los tres días previos ya no es posible devolver el importe, porque para entonces el producto está comprado y la mesa preparada para ti. En cualquier caso, escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]],
       line: 'Y la mesa se convierte en escenario',
-      desc: 'Una cena escénica donde la gastronomía y las artes escénicas se encuentran para crear una experiencia que va mucho más allá de sentarse a comer. Un menú de autora de siete pases que dialoga con el nuevo espectáculo de magia de cerca de Sergio Barquilla|Una velada íntima donde los sentidos se despiertan, lo imposible sucede a escasos centímetros y la mesa se convierte en escenario',
+      desc: 'Una cena escénica donde la alta cocina y las artes escénicas se encuentran para crear una experiencia que va mucho más allá de sentarse a comer. Un menú de autora de siete pases que dialoga, plato a plato, con el nuevo espectáculo de magia de cerca de *Sergio Barquilla*|Una velada íntima y única, para muy pocas personas, donde los sentidos se despiertan, lo imposible sucede a escasos centímetros y la mesa se convierte en escenario',
       fotos: ['img/cena-01.webp', 'img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'], small: true, video: 'img/cena-video.mp4', gallery: ['img/cena-01.webp', 'img/cena-11.webp', 'img/cena-12.webp', 'img/cena-05.webp', 'img/cena-09.webp'],
       alts: ['Pato con lombarda y gotas de frambuesa', 'Plato con servilleta y cubiertos dorados', 'Quesos con uvas', 'Mesa preparada entre flores', 'Escultura con glicinias en la sala'] }
   ];
@@ -959,6 +962,7 @@ img { max-width: 100%; display: block; }
 
   // LANDING de cada mesa
   var VD = { 'img/campo-v-sillas.mp4': '16 / 9', 'img/campo-v-manos.mp4': '16 / 9', 'img/campo-v-encaje.mp4': '3 / 4', 'img/campo-v-camino.mp4': '9 / 16', 'img/campo-v-mesa.mp4': '9 / 16', 'img/campo-video.mp4': '9 / 16', 'img/cena-video.mp4': '848 / 480' };
+  function rich(t) { return esc(t).replace(/\*(.+?)\*/g, '<em class="red">$1</em>'); }
   function nextDates(p) { var now = Date.now(); return (p.dates || []).filter(function (d) { return new Date(d.end).getTime() > now; }); }
   function landing(id) {
     var i = mIds.indexOf(id), p = M[i];
@@ -975,17 +979,17 @@ img { max-width: 100%; display: block; }
         '<div class="lh-txt">' +
           '<h1>' + esc(p.name) + '</h1><p class="lh-tag">' + esc(p.tagline) + '</p>' +
           (ND.length ?
-            '<div class="lh-when">' + (ND[0].title ? '<p class="lh-ti">' + esc(ND[0].title) + '</p>' : '') + '<p class="lh-day">' + esc(ND[0].day) + ' · ' + esc(ND[0].time) + '</p>' + (ND[0].place ? '<p class="lh-place">' + esc(ND[0].place) + '</p>' : '') +
-            (p.price ? '<p class="lh-price"><b>' + esc(p.price) + '</b> ' + esc(p.priceNote || '') + '</p>' : '') + '</div>' +
+            '<div class="lh-when">' + (ND[0].title ? '<p class="lh-ti">' + rich(ND[0].title) + '</p>' : '') + '<p class="lh-day">' + esc(ND[0].day) + ' · ' + esc(ND[0].time) + '</p>' + (ND[0].place ? '<p class="lh-place">' + esc(ND[0].place) + '</p>' : '') +
+            (p.price ? '<p class="lh-price"><b>' + esc(p.price) + '</b> ' + esc(p.priceNote || '') + '</p>' : '') + (p.seats ? '<p class="lh-seats">' + esc(p.seats) + '</p>' : '') + '</div>' +
             '<div class="lh-acts"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Reserva tu sitio</a>' +
             (GIFT ? '<button type="button" class="cta cta-soft lh-gift">Regálalo</button>' : '') + '</div>'
           : '<button type="button" class="cta lh-go">Quiero mi sitio</button>') + '</div>' +
       '</section>' +
       (ND.length ? QUOTES : '') +
-      '<section class="lb' + (p.descPhoto ? ' lb-ph' : ' lb-wide') + '"><div class="lb-t">' + p.desc.split('|').map(function (t) { return '<p class="lb-desc">' + esc(t) + '</p>'; }).join('') + '<p class="lb-short">' + esc(p.short) + '</p></div>' + (p.descPhoto ? '<figure class="lb-img"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' : '') + '</section>' +
+      '<section class="lb' + (p.descPhoto ? ' lb-ph' : ' lb-wide') + '"><div class="lb-t">' + p.desc.split('|').map(function (t) { return '<p class="lb-desc">' + rich(t) + '</p>'; }).join('') + '<p class="lb-short">' + esc(p.short) + '</p></div>' + (p.descPhoto ? '<figure class="lb-img"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' : '') + '</section>' +
       (ND.length ? '<section class="lw lw-center"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' : '') +
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">' + (ND.length ? '¿Qué vas a vivir el ' + esc(ND[0].day.charAt(0).toLowerCase() + ND[0].day.slice(1)) + '?' : 'Qué vas a vivir') + '</p><ul>' +
-        p.pillars.map(function (x, k) { var ic = p.icons && p.icons[k]; return '<li>' + (ic ? '<img class="lp-ic" src="img/ilu-' + ic + '.webp" alt="" loading="lazy">' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>'; }).join('') +
+        p.pillars.map(function (x, k) { var ic = p.icons && p.icons[k]; return '<li>' + (ic ? '<img class="lp-ic" src="img/ilu-' + ic + '.webp" alt="" loading="lazy" onerror="this.remove()">' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + rich(x[1]) + '</p></li>'; }).join('') +
       '</ul></section>' +
       (ND.length ? '<div class="l-mid"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Quiero mi sitio</a></div>' : '') +
       ((p.gallery || fotos.length > 1) ? '<section class="lg" aria-label="Fotos"><div class="track" tabindex="0">' +
@@ -997,16 +1001,16 @@ img { max-width: 100%; display: block; }
       (GIFT ? '<section class="lgift" id="mesa-regalo"><img class="lgift-img" src="img/ilu-regalo.webp" alt="" loading="lazy"><div class="lgift-t"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text.replace('{fiesta}', Date.now() < new Date('2026-12-26T00:00:00+01:00').getTime() ? 'Reyes o Papá Noel' : 'Reyes')) + '</p>' +
         '<a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">' + esc(GIFT.cta || ('Regalar el ' + p.name)) + '</a></div></section>' : '') +
       (ND.length ? '' : '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>') +
-      (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
+      (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + rich(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
       (nextDates(p).length ?
       '<section class="lend" id="mesa-cita">' + (p.endPhoto ? '<img class="lend-bg" src="' + p.endPhoto + '" alt="" loading="lazy">' : '') + '<div class="lend-in">' +
         ND.map(function (d) {
-          return '<div class="lend-d">' + (d.title ? '<p class="lend-ti">' + esc(d.title) + '</p>' : '') +
+          return '<div class="lend-d">' + (d.title ? '<p class="lend-ti">' + rich(d.title) + '</p>' : '') +
             '<p class="lend-day">' + esc(d.day) + ' · ' + esc(d.time) + '</p>' +
             '<h2>Tu sitio te está esperando</h2>' +
             '<p class="lend-meta">' + (d.place ? esc(d.place.split(' · ')[0]) : '') + (p.price ? (d.place ? ' · ' : '') + esc(p.price) + ' por persona' : '') + '</p>' +
             '<a class="cta" href="' + d.buy + '" target="_blank" rel="noopener">Reserva tu sitio</a></div>'; }).join('') +
-        '<p class="lend-note">Plazas limitadas</p>' +
+        '<p class="lend-note">' + esc(p.seats || 'Plazas limitadas') + '</p>' +
       '</div></section>'
       :
       '<section class="lc" id="mesa-cita">' +
@@ -1019,7 +1023,7 @@ img { max-width: 100%; display: block; }
         others.map(function (x) { return '<li><a href="#' + x.id + '"><span>' + esc(x.name) + '</span><small>' + esc(x.tagline) + '</small></a></li>'; }).join('') +
       '</ul></section>';
     document.getElementById('v-land').classList.toggle('sales', !!ND.length);
-    var el = document.getElementById('land'); el.innerHTML = html; el.classList.toggle('small', !!p.small);
+    var el = document.getElementById('land'); el.innerHTML = html; el.classList.toggle('small', !!p.small && !ND.length);
     el.querySelectorAll('img').forEach(function (im) { im.classList.add('fade'); var sh = function () { im.classList.add('in'); }; if (im.complete && im.naturalWidth) sh(); else { im.addEventListener('load', sh); im.addEventListener('error', sh); } });
     var hi = el.querySelector('.lh-img img'), hset = function () { if (hi.naturalWidth > hi.naturalHeight) hi.parentNode.style.aspectRatio = hi.naturalWidth + ' / ' + hi.naturalHeight; }; if (hi) { if (hi.complete) hset(); else hi.addEventListener('load', hset); }
     el.querySelectorAll('.shot-nat img').forEach(function (im) { var set = function () { if (im.naturalWidth) im.parentNode.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight; }; if (im.complete) set(); else im.addEventListener('load', set); });
