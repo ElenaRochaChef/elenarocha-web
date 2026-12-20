@@ -352,6 +352,21 @@ img { max-width: 100%; display: block; }
 .lfaq summary:hover { color: var(--poppy); }
 .lfaq details p { margin: 0 0 20px; max-width: 60ch; font-size: 15px; line-height: 1.7; color: var(--soft, #4a3a40); }
 .lh-place { margin: 0; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--poppy); }
+.lw-center { text-align: center; display: grid; justify-items: center; gap: 0; padding: clamp(10px, 2vw, 24px) 0; }
+.lw-center > .lbl { margin: 0 0 14px; }
+.lw-center p:not(.lbl) { max-width: 34ch; font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.lend { position: relative; overflow: hidden; background: #1c1714; color: var(--paper); min-height: clamp(460px, 70vh, 680px); display: grid; place-items: center; text-align: center; }
+.lend-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.lend::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(28,23,20,.25), rgba(28,23,20,.7)); pointer-events: none; }
+.lend-in { position: relative; z-index: 1; display: grid; gap: 28px; justify-items: center; padding: 64px 24px; }
+.lend-d { display: grid; gap: 14px; justify-items: center; }
+.lend-ti { margin: 0; font-family: var(--serif); font-style: italic; font-size: 22px; color: #f2a094; }
+.lend-day { margin: 0; font-family: var(--display); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f1e8dc; }
+.lend h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 5.2vw, 76px); line-height: 1.02; text-wrap: balance; max-width: 14ch; }
+.lend-meta { margin: 0; font-size: 15px; color: #e6ddd2; }
+.lend .cta { color: var(--paper); font-size: 19px; margin-top: 6px; }
+.lend .cta:hover { color: #f08a7c; }
+.lend-note { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: #f2a094; }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lo li { border-bottom: 1px solid var(--line); }
 .lo a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; transition: color .2s; }
@@ -818,7 +833,7 @@ img { max-width: 100%; display: block; }
     { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '65 €', priceNote: 'por persona · cinco pases', gift: { until: '2027-01-06T23:59:00+01:00', kicker: 'Para regalar estas Navidades', title: 'Regala una mañana sin prisas', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues en Reyes' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
       tagline: 'Una pequeña resistencia a las prisas del mundo',
       short: 'Una mesa compartida donde el tiempo se detiene. Cinco pases de cocina artesana para disfrutar sin reloj',
-      icons: ['plato', 'mesa', 'reloj', 'cuidar'], faq: [["¿Qué incluye?", "Cinco pases de cocina de autora, artesana, local y de temporada, servidos en una mesa compartida y vestida para la ocasión. Y lo que no cabe en una carta: una mañana sin prisas, la calma de no tener que hacer nada y el placer de dejarte cuidar de principio a fin"], ["¿Cuánto dura?", "Empezamos a las 11:30 y no hay reloj. Calcula unas dos horas, aunque la sobremesa suele alargarse"], ["¿Dónde es?", "Es una mesa clandestina. Te enviaré la ubicación exacta un día antes, y descubrirla también forma parte de la experiencia"], ["¿Puedo ir sola o solo?", "Claro. Siempre viene alguien sola o solo. Es una mesa compartida pensada para llegar sin conocerse, y muchas personas que vienen solas se van con conversaciones pendientes"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Si cancelas con más de dos semanas de antelación, te devuelvo el importe íntegro. Si cancelas entre dos semanas y tres días antes, te devuelvo el 50 %. A partir de los tres días previos ya no es posible devolver el importe, porque para entonces el producto está comprado y la mesa preparada para ti. En cualquier caso, escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]], descPhoto: 'img/brunch-05.webp', descAlt: 'Plato de cremas de colores con flores y una mano mojando pan',
+      icons: ['plato', 'mesa', 'reloj', 'cuidar'], faq: [["¿Qué incluye?", "Cinco pases de cocina de autora, artesana, local y de temporada, servidos en una mesa compartida y vestida para la ocasión. Y lo que no cabe en una carta: una mañana sin prisas, la calma de no tener que hacer nada y el placer de dejarte cuidar de principio a fin"], ["¿Cuánto dura?", "Empezamos a las 11:30 y no hay reloj. Calcula unas dos horas, aunque la sobremesa suele alargarse"], ["¿Dónde es?", "Es una mesa clandestina. Te enviaré la ubicación exacta un día antes, y descubrirla también forma parte de la experiencia"], ["¿Puedo ir sola o solo?", "Claro. Siempre viene alguien sola o solo. Es una mesa compartida pensada para llegar sin conocerse, y muchas personas que vienen solas se van con conversaciones pendientes"], ["Tengo alergias o intolerancias", "Al reservar te pregunto por ellas para tenerlas en cuenta al cocinar. Si tienes dudas, escríbeme antes de reservar"], ["¿Puedo regalarlo?", "Sí. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues"], ["¿Cómo se paga?", "Con tarjeta, de forma segura a través de Stripe. Al terminar el pago llegarás a una página para contarme lo que necesito saber"], ["¿Y si al final no puedo ir?", "Si cancelas con más de dos semanas de antelación, te devuelvo el importe íntegro. Si cancelas entre dos semanas y tres días antes, te devuelvo el 50 %. A partir de los tres días previos ya no es posible devolver el importe, porque para entonces el producto está comprado y la mesa preparada para ti. En cualquier caso, escríbeme cuanto antes a info@elenarocha.es o por WhatsApp al +34 634 54 63 38 y buscamos una solución"]], descPhoto: 'img/brunch-05.webp', endPhoto: 'img/brunch-12.webp', descAlt: 'Plato de cremas de colores con flores y una mano mojando pan',
       pillars: [['Cinco pases', 'Cocina de autora, artesana, local y de temporada'], ['Una mesa compartida', 'Un grupo pequeño de personas que llegan sin conocerse y se van conversando'], ['Sin reloj', 'La última vez estaba previsto acabar a las 13:00. Nadie se levantó hasta las tres'], ['Déjate cuidar', 'Tú solo tienes que sentarte. Del resto me ocupo yo']],
       forwho: 'Para quien necesita una mañana sin obligaciones. Para regalar a alguien que se lo merece. Para conocer gente bonita alrededor de una mesa',
       quotes: [['El nivel de detalle es realmente conmovedor. Pocas veces puede vivirse una experiencia así', 'Cristina'], ['Lo tuvo todo: buen ambiente, buena conversación, buena compañía y mejor comida. Ha sido nuestra primera vez, pero no será la última', 'Víctor']],
@@ -964,6 +979,7 @@ img { max-width: 100%; display: block; }
       '</section>' +
       (ND.length ? QUOTES : '') +
       '<section class="lb' + (p.descPhoto ? ' lb-ph' : ' lb-wide') + '"><div class="lb-t">' + p.desc.split('|').map(function (t) { return '<p class="lb-desc">' + esc(t) + '</p>'; }).join('') + '<p class="lb-short">' + esc(p.short) + '</p></div>' + (p.descPhoto ? '<figure class="lb-img"><img src="' + p.descPhoto + '" alt="' + esc(p.descAlt || '') + '" loading="lazy"></figure>' : '') + '</section>' +
+      (ND.length ? '<section class="lw lw-center"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' : '') +
       '<section class="lp' + (p.icons ? ' lp-ic-on' : '') + '" aria-label="Qué vas a vivir"><p class="lbl">' + (ND.length ? '¿Qué vas a vivir el ' + esc(ND[0].day.charAt(0).toLowerCase() + ND[0].day.slice(1)) + '?' : 'Qué vas a vivir') + '</p><ul>' +
         p.pillars.map(function (x, k) { var ic = p.icons && p.icons[k]; return '<li>' + (ic ? '<img class="lp-ic" src="img/ilu-' + ic + '.webp" alt="" loading="lazy">' : '') + '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>'; }).join('') +
       '</ul></section>' +
@@ -976,18 +992,18 @@ img { max-width: 100%; display: block; }
       (ND.length ? '' : QUOTES) +
       (GIFT ? '<section class="lgift" id="mesa-regalo"><p class="lbl">' + esc(GIFT.kicker) + '</p><h2>' + esc(GIFT.title) + '</h2><p>' + esc(GIFT.text) + '</p>' +
         '<div class="lc-act"><a class="cta" href="' + ND[0].buy + '" target="_blank" rel="noopener">Regalar el ' + esc(p.name) + '</a></div></section>' : '') +
-      '<section class="lw' + (ND.length ? '' : ' m-off') + '"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' +
+      (ND.length ? '' : '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>') +
       (ND.length && p.faq ? '<section class="lfaq" aria-label="Preguntas frecuentes"><p class="lbl">Preguntas frecuentes</p>' + p.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</section>' : '') +
       (nextDates(p).length ?
-      '<section class="lc lc-on" id="mesa-cita">' +
-        '<p class="lbl">' + (nextDates(p).length > 1 ? 'Próximas fechas' : 'Próxima fecha') + '</p>' +
-        nextDates(p).map(function (d) {
-          return '<div class="lc-date">' + (d.title ? '<p class="lc-ti">' + esc(d.title) + '</p>' : '') +
-            '<h2>' + esc(d.day) + '</h2><p class="lc-time">' + esc(d.time) + (d.place ? ' · ' + esc(d.place) : '') + '</p>' +
-            (p.price ? '<p class="lc-price"><b>' + esc(p.price) + '</b> ' + esc(p.priceNote || '') + '</p>' : '') +
-            '<div class="lc-act"><a class="cta" href="' + d.buy + '" target="_blank" rel="noopener">Reserva tu sitio</a></div></div>'; }).join('') +
-        '<p class="lc-note">Son mesas pequeñas, con plazas limitadas. Al reservar te pediré lo que necesito saber para cuidarte bien</p>' +
-      '</section>'
+      '<section class="lend" id="mesa-cita">' + (p.endPhoto ? '<img class="lend-bg" src="' + p.endPhoto + '" alt="" loading="lazy">' : '') + '<div class="lend-in">' +
+        ND.map(function (d) {
+          return '<div class="lend-d">' + (d.title ? '<p class="lend-ti">' + esc(d.title) + '</p>' : '') +
+            '<p class="lend-day">' + esc(d.day) + ' · ' + esc(d.time) + '</p>' +
+            '<h2>Tu sitio te está esperando</h2>' +
+            '<p class="lend-meta">' + (d.place ? esc(d.place.split(' · ')[0]) : '') + (p.price ? (d.place ? ' · ' : '') + esc(p.price) + ' por persona' : '') + '</p>' +
+            '<a class="cta" href="' + d.buy + '" target="_blank" rel="noopener">Reserva tu sitio</a></div>'; }).join('') +
+        '<p class="lend-note">Plazas limitadas</p>' +
+      '</div></section>'
       :
       '<section class="lc" id="mesa-cita">' +
         '<p class="lbl">Próximas fechas</p>' +
