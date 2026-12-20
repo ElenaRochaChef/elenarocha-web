@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu regalo · Elena Rocha</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Bricolage+Grotesque:wght@300;400&family=Arimo&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fbf9f1;--card:#f2ecd9;--ink:#2a1a22;--soft:#4a3a40;--muted:#7a6a6f;--poppy:#eb4537;--line:rgba(42,26,34,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Arimo',Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:56px max(20px,env(safe-area-inset-left,0px)) 56px max(20px,env(safe-area-inset-right,0px))}
+main{width:min(560px,100%);display:grid;gap:22px;animation:in 1s ease both}
+.k{margin:0;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,68px);line-height:1}
+.mesa{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;color:var(--poppy)}
+.t{margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:48ch}
+form{display:grid;gap:18px;margin-top:6px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.f{display:grid;gap:7px}
+label{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink)}
+label small{color:var(--muted);letter-spacing:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;width:100%}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-family:'Arimo',Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.consent input{width:auto;margin-top:3px;accent-color:var(--poppy)}
+.consent a{color:inherit}
+.gift{color:var(--ink);font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button{appearance:none;border:0;background:none;padding:6px 0;justify-self:start;display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:17px;color:var(--ink);cursor:pointer}
+button::before{content:"";width:26px;height:1px;background:currentColor;transition:width .35s}
+button:hover{color:var(--poppy)}button:hover::before{width:48px}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.msg.err{color:#b3261e}
+.done{display:grid;gap:14px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.done h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:36px;line-height:1.05}
+.done p{margin:0;font-size:15px;line-height:1.7;color:var(--soft)}
+.c{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:var(--poppy)}
+a.back{display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:15px;color:var(--ink);text-decoration:none}
+a.back::before{content:"";width:26px;height:1px;background:currentColor}
+.firma{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;margin:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+.ppl{display:grid;gap:14px}
+.p{display:grid;gap:12px;padding:18px 18px 20px;background:var(--paper);border-left:1px solid var(--ink)}
+.p h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:22px}
+.p input,.p textarea{background:#fff}
+.p textarea{min-height:64px}
+.p.nose .f-al{display:none}
+.nota{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.p .nota{display:none}.p.nose .nota{display:block}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Tienes un regalo</p>
+  <h1>Alguien ha pensado en ti</h1>
+  <p class="mesa" id="mesa-name" hidden></p>
+  <p class="t">Tienes un sitio reservado en mi mesa. Antes de cocinar para ti necesito saber un par de cosas para cuidarte bien. Te llevará un minuto</p>
+
+  <form id="f" novalidate>
+    <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+    <div class="f"><label for="email">Tu email <small>(para enviarte los últimos detalles)</small></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f" id="mesa-wrap"><label for="mesa">¿A qué mesa vienes?</label>
+      <select id="mesa" name="mesa" required>
+        <option value="">Elige una</option>
+        <option>Brunch de Autora · Domingo 10 de enero</option>
+        <option>Cena Clandestina con Magia · Sábado 27 de febrero</option>
+      </select></div>
+    <div class="f"><label for="n">¿Cuántas personas venís con este regalo?</label>
+      <select id="n" name="n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+    <input type="checkbox" id="regalo" hidden>
+    <div class="ppl" id="ppl"></div>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Elena Rocha use estos datos solo para preparar mi experiencia, según la <a href="/#legal" target="_blank" rel="noopener">política de privacidad</a></span></label>
+    <button type="submit">Enviar</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>Recibido</h2>
+    <p id="done-t">Lo tendré en cuenta al preparar la mesa. Unos días antes te escribiré con los últimos detalles</p><p>Disfruta de tu regalo</p>
+    <p class="c">Esta vez, déjate cuidar</p>
+  </div>
+
+  <a class="back" href="/">Volver a la web</a>
+  <p class="firma">Elena Rocha</p>
+</main>
+<script>
+(function () {
+  var KEY = 'ba4adff6-82da-4d93-ad25-bdf3c60f74d7';
+  var MESAS = { brunch: 'Brunch de Autora · Domingo 10 de enero', cena: 'Cena Clandestina con Magia · Sábado 27 de febrero' };
+  var q = new URLSearchParams(location.search), m = MESAS[q.get('mesa')];
+  var f = document.getElementById('f'), sel = document.getElementById('mesa'), msg = document.getElementById('msg');
+  if (m) {
+    sel.value = m; document.getElementById('mesa-wrap').hidden = true;
+    var mn = document.getElementById('mesa-name'); mn.textContent = m; mn.hidden = false;
+  }
+  var rg = document.getElementById('regalo'), ppl = document.getElementById('ppl'), nsel = document.getElementById('n');
+  function card(i) {
+    var d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<h3></h3>' +
+      '<div class="f"><label>Nombre <small class="nm-h"></small></label><input class="nm" autocomplete="off"></div>' +
+      '<label class="consent"><input type="checkbox" class="ns"><span>Aún no lo sé</span></label>' +
+      '<p class="nota">Sin problema, unos días antes te lo pregunto. También puede escribirme a info@elenarocha.es cuando quiera</p>' +
+      '<div class="f f-al"><label>¿Alergias alimenticias?</label><textarea class="al" placeholder="Si no hay ninguna, escribe «ninguna»"></textarea></div>' +
+      '<div class="f f-al"><label>¿Intolerancias alimenticias?</label><textarea class="in" placeholder="Si no hay ninguna, escribe «ninguna»"></textarea></div>';
+    d.querySelector('.ns').addEventListener('change', function (e) { d.classList.toggle('nose', e.target.checked); });
+    return d;
+  }
+  function label() {
+    [].forEach.call(ppl.children, function (d, i) {
+      var me = i === 0;
+      d.querySelector('h3').textContent = i === 0 ? 'Tú' : 'Persona ' + (i + 1);
+      
+      var nm = d.querySelector('.nm'); if (me && !nm.value) nm.placeholder = 'El tuyo'; else nm.placeholder = '';
+      d.querySelector('.ns').parentNode.hidden = true;
+      if (me) { d.querySelector('.ns').checked = false; d.classList.remove('nose'); }
+    });
+  }
+  function build() {
+    var n = +nsel.value;
+    while (ppl.children.length < n) ppl.appendChild(card(ppl.children.length));
+    while (ppl.children.length > n) ppl.removeChild(ppl.lastChild);
+    label();
+  }
+  nsel.addEventListener('change', build);
+
+  build();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f.botcheck.checked) return;
+    var err = function (t, el) { msg.className = 'msg err'; msg.textContent = t; if (el) el.focus(); };
+    var bad = ['nombre', 'email', 'mesa'].filter(function (k) { return !f[k].value.trim(); });
+    if (bad.length) return err('Rellena todos los campos, por favor', f[bad[0]]);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return err('Revisa tu email, por favor', f.email);
+    var people = [], miss = null, pend = 0;
+    [].forEach.call(ppl.children, function (d, i) {
+      var me = i === 0, ns = d.classList.contains('nose');
+      var nm = d.querySelector('.nm').value.trim() || (me ? f.nombre.value.trim() : '');
+      var al = d.querySelector('.al').value.trim(), it = d.querySelector('.in').value.trim();
+      if (!ns && (!al || !it) && !miss) miss = d.querySelector(!al ? '.al' : '.in');
+      if (ns) pend++;
+      people.push({ n: nm || '(sin nombre)', t: ns ? 'PENDIENTE · aún no sabe alergias ni intolerancias' : 'Alergias: ' + al + ' · Intolerancias: ' + it });
+    });
+    if (miss) return err('Cuéntame alergias e intolerancias de cada persona', miss);
+    if (!document.getElementById('ok').checked) return err('Necesito que aceptes la política de privacidad');
+    var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
+    var data = { access_key: KEY, subject: 'Alergias de REGALO · ' + f.mesa.value + ' · ' + f.nombre.value.trim() + ' · ' + people.length + (people.length > 1 ? ' plazas' : ' plaza') + (pend ? ' · FALTAN ' + pend : ''),
+      from_name: 'Web elenarocha.es', replyto: f.email.value.trim(), 'Quien recibe el regalo': f.nombre.value.trim(), Email: f.email.value.trim(), Mesa: f.mesa.value, Plazas: people.length, 'Pendientes de saber': pend ? pend + ' persona(s)' : 'Ninguna', botcheck: '' };
+    people.forEach(function (x, i) { data['Persona ' + (i + 1)] = x.n + ' · ' + x.t; });
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.success) throw 0; f.hidden = true;
+        if (pend) document.getElementById('done-t').textContent = 'Lo tendré en cuenta al preparar la mesa. Lo que aún no sepas, me lo cuentas cuando puedas en info@elenarocha.es, y si no, te lo pregunto yo unos días antes';
+        document.getElementById('done').hidden = false; })
+      .catch(function () { msg.className = 'msg err'; msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
