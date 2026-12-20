@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gracias · Elena Rocha</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Bricolage+Grotesque:wght@300;400&family=Arimo&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fbf9f1;--card:#f2ecd9;--ink:#2a1a22;--soft:#4a3a40;--muted:#7a6a6f;--poppy:#eb4537;--line:rgba(42,26,34,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Arimo',Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:56px max(20px,env(safe-area-inset-left,0px)) 56px max(20px,env(safe-area-inset-right,0px))}
+main{width:min(560px,100%);display:grid;gap:22px;animation:in 1s ease both}
+.k{margin:0;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,68px);line-height:1}
+.mesa{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;color:var(--poppy)}
+.t{margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:48ch}
+form{display:grid;gap:18px;margin-top:6px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.f{display:grid;gap:7px}
+label{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink)}
+label small{color:var(--muted);letter-spacing:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;width:100%}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-family:'Arimo',Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.consent input{width:auto;margin-top:3px;accent-color:var(--poppy)}
+.consent a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button{appearance:none;border:0;background:none;padding:6px 0;justify-self:start;display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:17px;color:var(--ink);cursor:pointer}
+button::before{content:"";width:26px;height:1px;background:currentColor;transition:width .35s}
+button:hover{color:var(--poppy)}button:hover::before{width:48px}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.msg.err{color:#b3261e}
+.done{display:grid;gap:14px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.done h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:36px;line-height:1.05}
+.done p{margin:0;font-size:15px;line-height:1.7;color:var(--soft)}
+.c{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:var(--poppy)}
+a.back{display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:15px;color:var(--ink);text-decoration:none}
+a.back::before{content:"";width:26px;height:1px;background:currentColor}
+.firma{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;margin:0}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Tu sitio está reservado</p>
+  <h1>Gracias</h1>
+  <p class="mesa" id="mesa-name" hidden></p>
+  <p class="t">Ya formas parte de la mesa. Para cuidarte bien necesito saber un par de cosas antes de cocinar para ti. Te llevará un minuto</p>
+
+  <form id="f" novalidate>
+    <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+    <div class="f"><label for="email">Tu email <small>(el que usaste al pagar)</small></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f" id="mesa-wrap"><label for="mesa">¿A qué mesa vienes?</label>
+      <select id="mesa" name="mesa" required>
+        <option value="">Elige una</option>
+        <option>Brunch de Autora · Domingo 10 de enero</option>
+        <option>Cena Clandestina con Magia · Sábado 27 de febrero</option>
+      </select></div>
+    <div class="f"><label for="alergias">¿Alergias alimenticias?</label><textarea id="alergias" name="alergias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
+    <div class="f"><label for="intolerancias">¿Intolerancias alimenticias?</label><textarea id="intolerancias" name="intolerancias" placeholder="Si no tienes ninguna, escribe «ninguna»" required></textarea></div>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Elena Rocha use estos datos solo para preparar mi experiencia, según la <a href="/#legal" target="_blank" rel="noopener">política de privacidad</a></span></label>
+    <button type="submit">Enviar</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>Recibido</h2>
+    <p>Lo tendré en cuenta al preparar tu mesa. Unos días antes te escribiré con los últimos detalles</p>
+    <p class="c">Esta vez, déjate cuidar</p>
+  </div>
+
+  <a class="back" href="/">Volver a la web</a>
+  <p class="firma">Elena Rocha</p>
+</main>
+<script>
+(function () {
+  var KEY = 'ba4adff6-82da-4d93-ad25-bdf3c60f74d7';
+  var MESAS = { brunch: 'Brunch de Autora · Domingo 10 de enero', cena: 'Cena Clandestina con Magia · Sábado 27 de febrero' };
+  var q = new URLSearchParams(location.search), m = MESAS[q.get('mesa')];
+  var f = document.getElementById('f'), sel = document.getElementById('mesa'), msg = document.getElementById('msg');
+  if (m) {
+    sel.value = m; document.getElementById('mesa-wrap').hidden = true;
+    var mn = document.getElementById('mesa-name'); mn.textContent = m; mn.hidden = false;
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f.botcheck.checked) return;
+    var bad = ['nombre', 'email', 'mesa', 'alergias', 'intolerancias'].filter(function (k) { return !f[k].value.trim(); });
+    if (bad.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { msg.className = 'msg err'; msg.textContent = 'Rellena todos los campos, por favor'; (f[bad[0]] || f.email).focus(); return; }
+    if (!document.getElementById('ok').checked) { msg.className = 'msg err'; msg.textContent = 'Necesito que aceptes la política de privacidad'; return; }
+    var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: KEY, subject: 'Reserva · ' + f.mesa.value + ' · ' + f.nombre.value.trim(), from_name: 'Web elenarocha.es', replyto: f.email.value.trim(),
+        Nombre: f.nombre.value.trim(), Email: f.email.value.trim(), Mesa: f.mesa.value, 'Alergias alimenticias': f.alergias.value.trim(), 'Intolerancias alimenticias': f.intolerancias.value.trim(), botcheck: '' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.success) throw 0; f.hidden = true; document.getElementById('done').hidden = false; })
+      .catch(function () { msg.className = 'msg err'; msg.innerHTML = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

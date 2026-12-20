@@ -297,6 +297,14 @@ img { max-width: 100%; display: block; }
 .lc p:not(.lbl) { margin: 0; max-width: 48ch; font-size: 15px; line-height: 1.6; }
 .lc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 6px; }
 .lc-act .cta { font-size: 17px; margin: 0; }
+.lc-on { gap: 10px; }
+.lc-date { display: grid; gap: 4px; justify-items: start; }
+.lc-date + .lc-date { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.lc-ti { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--poppy); }
+.lc-on h2 { font-size: clamp(34px, 3.6vw, 52px); }
+.lc-time { margin: 0 !important; font-family: var(--display) !important; font-size: 14px !important; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lc-note { margin-top: 10px !important; font-size: 14px !important; color: var(--muted); }
+.mr-date { margin: 2px 0 0; font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--poppy); }
 .lo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lo li { border-bottom: 1px solid var(--line); }
 .lo a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; transition: color .2s; }
@@ -760,7 +768,7 @@ img { max-width: 100%; display: block; }
 (function () {
   // ---- SIÉNTATE A LA MESA. Para cambiar fotos, edita "fotos": ruta de imagen o null (hueco vacío). La primera es la foto grande.
   var M = [
-    { id: 'brunch-de-autora', name: 'Brunch de Autora', cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
+    { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h' }], cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
       tagline: 'Una pequeña resistencia a las prisas del mundo',
       short: 'Una mesa compartida donde el tiempo se detiene. Cinco pases de cocina artesana para disfrutar sin reloj',
       pillars: [['Cinco pases', 'Cocina de autora, artesana, local y de temporada'], ['Una mesa compartida', 'Un grupo pequeño de personas que llegan sin conocerse y se van conversando'], ['Sin reloj', 'La última vez estaba previsto acabar a las 13:00. Nadie se levantó hasta las tres'], ['Déjate cuidar', 'Tú solo tienes que sentarte. Del resto me ocupo yo']],
@@ -788,7 +796,7 @@ img { max-width: 100%; display: block; }
       fotos: ['img/campo-01.webp', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-04.webp', 'img/campo-05.webp', 'img/campo-06.webp', 'img/campo-07.webp', 'img/campo-08.webp', 'img/campo-09.webp', 'img/campo-10.webp'], video: 'img/campo-v-mesa.mp4',
       alts: ['Mesa con sillas de madera entre olivos', 'Mesa vestida con servilletas de remolacha pintada', 'Sillas de madera entre la hierba alta', 'Elena preparando la mesa en el campo', 'Cocinando bajo los olivos', 'Bizcochos con flores comestibles', 'Sirviendo café en la mesa', 'Comensales a la mesa en el olivar', 'Sobremesa bajo un olivo', 'Flores amarillas en el olivar'],
       gallery: ['img/campo-04.webp', 'img/campo-v-sillas.mp4', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-v-encaje.mp4', 'img/campo-05.webp', 'img/campo-v-camino.mp4', 'img/campo-08.webp', 'img/campo-06.webp', 'img/campo-v-manos.mp4', 'img/campo-07.webp', 'img/campo-01.webp', 'img/campo-video.mp4', 'img/campo-09.webp', 'img/campo-10.webp'] },
-    { id: 'cena-clandestina', name: 'Cena Clandestina', cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
+    { id: 'cena-clandestina', name: 'Cena Clandestina', dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina con Magia', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i' }], cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
       tagline: 'Una cena escénica donde lo imposible sucede a escasos centímetros',
       short: 'Siete pases de autora y el nuevo espectáculo de magia de cerca de Sergio Barquilla. La mesa se convierte en escenario',
       pillars: [['Siete pases', 'Un menú de autora que dialoga con cada momento de la noche'], ['Magia de cerca', 'El nuevo espectáculo de Sergio Barquilla, a un palmo de tu plato'], ['Una velada íntima', 'Pocas personas, para que nada se pierda y todo se sienta cerca'], ['Los sentidos despiertos', 'Sabor, sorpresa y asombro en la misma mesa']],
@@ -872,6 +880,7 @@ img { max-width: 100%; display: block; }
       return '<section class="strip mr' + (p.small ? ' small' : '') + '" id="fila-' + p.id + '" aria-label="' + esc(p.name) + '">' +
         '<div class="mr-text">' +
           '<h2>' + esc(p.name) + '</h2>' + (p.tag ? '<p class="tag">' + esc(p.tag) + '</p>' : '') +
+          (nextDates(p).length ? '<p class="mr-date">' + esc(nextDates(p)[0].day) + ' · ' + esc(nextDates(p)[0].time) + '</p>' : '') +
           '<p class="desc d-long">' + esc(p.desc) + '</p><p class="desc d-short">' + esc(p.short) + '</p>' +
           '<div><a class="cta" href="#' + p.id + '">Descubre la experiencia</a></div></div>' +
         '<div class="mr-film"><div class="track" tabindex="0">' + shots + '</div>' +
@@ -883,6 +892,7 @@ img { max-width: 100%; display: block; }
 
   // LANDING de cada mesa
   var VD = { 'img/campo-v-sillas.mp4': '16 / 9', 'img/campo-v-manos.mp4': '16 / 9', 'img/campo-v-encaje.mp4': '3 / 4', 'img/campo-v-camino.mp4': '9 / 16', 'img/campo-v-mesa.mp4': '9 / 16', 'img/campo-video.mp4': '9 / 16', 'img/cena-video.mp4': '848 / 480' };
+  function nextDates(p) { var now = Date.now(); return (p.dates || []).filter(function (d) { return new Date(d.end).getTime() > now; }); }
   function landing(id) {
     var i = mIds.indexOf(id), p = M[i];
     var fotos = p.fotos.filter(Boolean), f0 = fotos[0];
@@ -908,12 +918,22 @@ img { max-width: 100%; display: block; }
           return '<figure' + (k ? ' class="m-off"' : '') + '><blockquote>«' + esc(q[0]) + '»</blockquote><figcaption class="lbl">' + esc(q[1]) + '</figcaption></figure>'; }).join('') + '</section>'
         : (p.line ? '<section class="lq"><figure><blockquote class="line">' + esc(p.line) + '</blockquote></figure></section>' : '')) +
       '<section class="lw m-off"><p class="lbl">Para quién</p><p>' + esc(p.forwho) + '</p></section>' +
+      (nextDates(p).length ?
+      '<section class="lc lc-on" id="mesa-cita">' +
+        '<p class="lbl">' + (nextDates(p).length > 1 ? 'Próximas fechas' : 'Próxima fecha') + '</p>' +
+        nextDates(p).map(function (d) {
+          return '<div class="lc-date">' + (d.title ? '<p class="lc-ti">' + esc(d.title) + '</p>' : '') +
+            '<h2>' + esc(d.day) + '</h2><p class="lc-time">' + esc(d.time) + '</p>' +
+            '<div class="lc-act"><a class="cta" href="' + d.buy + '" target="_blank" rel="noopener">Reserva tu sitio</a></div></div>'; }).join('') +
+        '<p class="lc-note">Son mesas pequeñas, con plazas limitadas. Al reservar te pediré lo que necesito saber para cuidarte bien</p>' +
+      '</section>'
+      :
       '<section class="lc" id="mesa-cita">' +
         '<p class="lbl">Próximas fechas</p>' +
         '<h2>Ahora mismo no hay ninguna mesa abierta</h2>' +
         '<p>Son mesas pequeñas y se abren pocas veces. Pero puedes apuntarte al Libre Albedrío y tendrás acceso prioritario</p>' +
         '<div class="lc-act"><a class="cta" href="#libre-albedrio">Apúntate al Libre Albedrío</a></div>' +
-      '</section>' +
+      '</section>') +
       '<section class="lo"><p class="lbl">Otras mesas</p><ul>' +
         others.map(function (x) { return '<li><a href="#' + x.id + '"><span>' + esc(x.name) + '</span><small>' + esc(x.tagline) + '</small></a></li>'; }).join('') +
       '</ul></section>';
