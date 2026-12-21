@@ -1,0 +1,7 @@
+# Solo se puede llamar a webhook.php; el resto (clave y registro) queda cerrado
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<Files "webhook.php">
+  Require all granted
+</Files>

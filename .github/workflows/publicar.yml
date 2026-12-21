@@ -25,6 +25,14 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Preparar la clave del webhook de Stripe
+        if: steps.check.outputs.ok == 'true'
+        env:
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+        run: |
+          if [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
+            printf "<?php\nreturn '%s';\n" "$STRIPE_WEBHOOK_SECRET" > stripe/secret.php
+          fi
       - name: Subir por FTP a Raiola
         if: steps.check.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

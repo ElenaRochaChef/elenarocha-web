@@ -130,6 +130,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     while (ppl.children.length > n) ppl.removeChild(ppl.lastChild);
     label();
   }
+  var qn = parseInt(q.get('n'), 10); if (qn >= 1 && qn <= 8) nsel.value = String(qn);
   nsel.addEventListener('change', build);
   rg.addEventListener('change', function () { document.getElementById('regalo-nota').hidden = !rg.checked; label(); });
   build();
