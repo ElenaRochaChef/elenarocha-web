@@ -56,6 +56,19 @@ foreach ($MESAS as $precio => $m) {
   if ($total > 0 && $total % $precio === 0) { $mesa = $m; $plazas = intdiv($total, $precio); break; }
 }
 
+// Contar las plazas vendidas (una sola vez por pago), antes de enviar el correo
+$cmark = $logDir . '/' . preg_replace('/[^A-Za-z0-9_]/', '', $ev['id'] ?? 'x') . '.count';
+if ($mesa && !is_file($cmark)) {
+  $fp = fopen($logDir . '/plazas.json', 'c+');
+  if ($fp && flock($fp, LOCK_EX)) {
+    $cur = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
+    $cur[$mesa['id']] = ($cur[$mesa['id']] ?? 0) + $plazas;
+    ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($cur)); fflush($fp); flock($fp, LOCK_UN);
+    @file_put_contents($cmark, date('c') . ' ' . $mesa['id'] . ' +' . $plazas);
+  }
+  if ($fp) fclose($fp);
+}
+
 $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
 $link = WEB . '/gracias/?' . http_build_query(array_filter(['mesa' => $mesa['id'] ?? null, 'n' => $mesa ? $plazas : null]));
 $saludo = $nombre !== '' ? 'Hola, ' . $nombre : 'Hola';

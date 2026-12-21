@@ -359,6 +359,9 @@ img { max-width: 100%; display: block; }
 .mr-open::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--poppy); animation: mrpulse 2s ease-in-out infinite; }
 @keyframes mrpulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .mr-open::before { animation: none; } }
+.mr-open.off { color: var(--muted); border-color: var(--muted); }
+.mr-open.off::before { background: var(--muted); animation: none; }
+.cta.cta-off { opacity: .55; cursor: default; pointer-events: none; }
 .lq-top figure { border-left: 1px solid var(--ink); padding-left: clamp(18px, 2vw, 28px); }
 .lq-top { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 /* descripción */
@@ -911,7 +914,7 @@ img { max-width: 100%; display: block; }
 (function () {
   // ---- SIÉNTATE A LA MESA. Para cambiar fotos, edita "fotos": ruta de imagen o null (hueco vacío). La primera es la foto grande.
   var M = [
-    { id: 'brunch-de-autora', name: 'Brunch de Autora', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '65 €', priceNote: 'por persona · cinco pases', gift: { until: '2027-01-06T23:59:00+01:00', kicker: 'Para regalar estas Navidades', title: 'Regala una mañana sin prisas', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues en {fiesta}' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
+    { id: 'brunch-de-autora', name: 'Brunch de Autora', stock: 'brunch', dates: [{ day: 'Domingo 10 de enero', time: '11:30 h', end: '2027-01-10T11:30:00+01:00', buy: 'https://buy.stripe.com/6oUcN58eaeP4cVp29E18c0h', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '65 €', priceNote: 'por persona · cinco pases', gift: { until: '2027-01-06T23:59:00+01:00', kicker: 'Para regalar estas Navidades', title: 'Regala una mañana sin prisas', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues en {fiesta}' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en el próximo Brunch de Autora',
       tagline: 'Esta vez, déjate cuidar',
       short: 'Una mesa compartida donde el tiempo se detiene. Cinco pases de cocina artesana para disfrutar sin reloj',
       who: { kicker: 'Quién cocina para ti', people: [{ img: 'img/elena-cocina.webp', alt: 'Elena Rocha emplatando flores comestibles sobre una pizarra', name: 'Elena Rocha', role: 'Artista Gastroescénica', text: 'Llevo más de veinte años sobre los escenarios y toda una vida en la cocina, desde que me subía a la encimera de mi madre. Hoy uno los dos mundos en mesas que se cuentan como una historia|Mi cocina es local, de temporada y ecológica, cien por cien artesana, sin ultraprocesados ni refinados. Cada pase sale de mis manos', facts: 'Mis mesas han viajado de Extremadura a Madrid, Portugal y Puerto Rico' }] },
@@ -941,7 +944,7 @@ img { max-width: 100%; display: block; }
       fotos: ['img/campo-01.webp', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-04.webp', 'img/campo-05.webp', 'img/campo-06.webp', 'img/campo-07.webp', 'img/campo-08.webp', 'img/campo-09.webp', 'img/campo-10.webp'], video: 'img/campo-v-mesa.mp4',
       alts: ['Mesa con sillas de madera entre olivos', 'Mesa vestida con servilletas de remolacha pintada', 'Sillas de madera entre la hierba alta', 'Elena preparando la mesa en el campo', 'Cocinando bajo los olivos', 'Bizcochos con flores comestibles', 'Sirviendo café en la mesa', 'Comensales a la mesa en el olivar', 'Sobremesa bajo un olivo', 'Flores amarillas en el olivar'],
       gallery: ['img/campo-04.webp', 'img/campo-v-sillas.mp4', 'img/campo-02.webp', 'img/campo-03.webp', 'img/campo-v-encaje.mp4', 'img/campo-05.webp', 'img/campo-v-camino.mp4', 'img/campo-08.webp', 'img/campo-06.webp', 'img/campo-v-manos.mp4', 'img/campo-07.webp', 'img/campo-01.webp', 'img/campo-video.mp4', 'img/campo-09.webp', 'img/campo-10.webp'] },
-    { id: 'cena-clandestina', name: 'Cena Clandestina', premiere: { kicker: 'Estreno absoluto en Badajoz', note: '(Plazas limitadas)', line: 'Una noche creada para cruzar el océano. Tú la vivirás antes que nadie', items: [['Única función en España', 'Una creación nueva de Elena Rocha y *Sergio Barquilla* donde cocina y magia son una sola cosa. Nunca se ha servido en público'], ['Solo 14 personas', 'Las primeras en vivirla, a un palmo de las cartas y del plato'], ['Próxima parada, Puerto Rico', 'Después viaja al otro lado del Atlántico']] }, dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina *con Magia*', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '150 €', priceNote: 'por persona · siete pases con maridaje', seats: 'Solo 14 sitios', gift: { img: 'img/ilu-regalo-magia.webp', until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche inolvidable', cta: 'Regalar Cena Clandestina con Magia', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
+    { id: 'cena-clandestina', name: 'Cena Clandestina', stock: 'cena', premiere: { kicker: 'Estreno absoluto en Badajoz', note: '(Plazas limitadas)', line: 'Una noche creada para cruzar el océano. Tú la vivirás antes que nadie', items: [['Única función en España', 'Una creación nueva de Elena Rocha y *Sergio Barquilla* donde cocina y magia son una sola cosa. Nunca se ha servido en público'], ['Solo 14 personas', 'Las primeras en vivirla, a un palmo de las cartas y del plato'], ['Próxima parada, Puerto Rico', 'Después viaja al otro lado del Atlántico']] }, dates: [{ day: 'Sábado 27 de febrero', time: '20:00 h', title: 'Cena Clandestina *con Magia*', end: '2027-02-27T20:00:00+01:00', buy: 'https://buy.stripe.com/9B628reCy9uKbRl29E18c0i', place: 'Lugar secreto · te lo desvelo la víspera' }], price: '150 €', priceNote: 'por persona · siete pases con maridaje', seats: 'Solo 14 sitios', gift: { img: 'img/ilu-regalo-magia.webp', until: '2027-02-14T23:59:00+01:00', kicker: 'Para regalar', title: 'Regala una noche inolvidable', cta: 'Regalar Cena Clandestina con Magia', text: 'Un regalo que no ocupa espacio y se queda en la memoria. Reserva su sitio y, al terminar, cuéntame que es un regalo y para quién es. Te enviaré una tarjeta para que se la entregues cuando quieras: en Navidad, en Reyes, en San Valentín o simplemente porque sí' }, cta: 'Reserva tu sitio', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Cena Clandestina',
       tagline: 'Una función donde lo imposible se sirve a escasos centímetros',
       short: 'Una función en siete pases donde la cocina de Elena Rocha y la magia de Sergio Barquilla son una sola cosa. La mesa se convierte en escenario',
       pillars: [["Siete pases, siete actos", "Cada plato es una escena de la función. Lo que sucede en la magia llega al plato, y lo que llega al plato forma parte de la magia"], ["Lo imposible, servido", "La magia de cerca de *Sergio Barquilla* no se mira desde lejos: sucede en tu mesa, entre tus manos y dentro de tu plato"], ["Una velada íntima", "Pocas personas alrededor de una sola mesa, para que nada se pierda y todo se sienta cerca"], ["Una puesta en escena", "Luz, música, mesa vestida y un lugar secreto. Cada detalle está pensado para que entres en otro mundo"]],
@@ -1339,10 +1342,39 @@ img { max-width: 100%; display: block; }
       window.scrollTo(0, 0);
     }
   }
+  // Plazas que quedan (las cuenta el servidor con cada pago de Stripe)
+  var STOCK = null;
+  function applyStock() {
+    if (!STOCK) return;
+    M.forEach(function (p) {
+      var st = p.stock && STOCK[p.stock]; if (!st || !nextDates(p).length) return;
+      var q = st.quedan, buy = nextDates(p)[0].buy, txt = q <= 0 ? 'Plazas agotadas' : q === 1 ? 'Queda 1 sitio' : 'Quedan ' + q + ' sitios';
+      var row = document.getElementById('fila-' + p.id);
+      if (row) {
+        var b = row.querySelector('.mr-open'); if (b && (q <= 0 || q <= 6)) { b.textContent = txt; b.classList.toggle('off', q <= 0); }
+        if (q <= 0) { var c = row.querySelector('.mr-text .cta'); if (c) c.textContent = 'Descubre la experiencia'; }
+      }
+      if (current === 'land' && location.hash.slice(1) === p.id) {
+        var L = V.land;
+        if (q <= 0) {
+          L.querySelectorAll('a.cta[href="' + buy + '"]').forEach(function (a) { var sp = document.createElement('span'); sp.className = 'cta cta-off'; sp.textContent = 'Plazas agotadas'; a.replaceWith(sp); });
+          L.querySelectorAll('.lh-gift, .lgift').forEach(function (e) { e.remove(); });
+        }
+        if (q <= 0 || q <= 6) L.querySelectorAll('.lh-seats, .lend-note').forEach(function (e) { e.textContent = txt; });
+      }
+    });
+  }
+  function loadStock() {
+    if (!window.fetch) return;
+    fetch('/stripe/plazas.php', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { STOCK = d; applyStock(); } }).catch(function () {});
+  }
   window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function () { applyStock(); loadStock(); });
   // al cargar o recargar la página, siempre arriba
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   route();
+  loadStock();
   window.scrollTo(0, 0);
   requestAnimationFrame(function () { window.scrollTo(0, 0); });
   window.addEventListener('load', function () { window.scrollTo(0, 0); });
