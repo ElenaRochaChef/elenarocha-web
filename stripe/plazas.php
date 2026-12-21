@@ -3,7 +3,7 @@
 // AFORO: plazas totales de cada mesa. AJUSTES: para corregir a mano (devoluciones, reservas fuera de Stripe...):
 //   un número negativo devuelve plazas, uno positivo las ocupa
 $AFORO = ['cena' => 14, 'brunch' => 16];
-$AJUSTES = ['cena' => 0, 'brunch' => 0];
+$AJUSTES = ['cena' => 0, 'brunch' => 4]; // brunch: 4 vendidas antes de activar el contador (21 dic)
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
