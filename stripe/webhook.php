@@ -69,7 +69,7 @@ $txt = "$saludo\n\nYa tienes tu sitio en la mesa\n\n$titulo" . ($cuando ? "\n$cu
   . "Lugar secreto: te desvelaré la ubicación la víspera\n\n"
   . "Para cuidar bien a cada persona que se siente a la mesa necesito saber si hay alergias o intolerancias. Te llevará un minuto:\n$link\n\n"
   . "Si ya lo rellenaste al reservar, no hace falta que hagas nada\n"
-  . "Si es un regalo y aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto\n\n"
+  . "\n¿Es un regalo? Respóndeme a este correo diciéndome para quién es y te envío una tarjeta para que se la entregues. Si aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto\n\n"
   . "Cualquier cosa, responde a este correo\n\nEsta vez, déjate cuidar\n\nElena Rocha\nArtista Gastroescénica\n";
 
 $serif = "'Cormorant Garamond',Georgia,'Times New Roman',serif";
@@ -108,7 +108,13 @@ $html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="
   .   '<div style="font-family:' . $serif . ';font-size:28px;line-height:1.15;color:#2a1a22;padding-bottom:14px">Para cuidarte bien, <em>cuéntame</em></div>'
   .   '<div style="font-family:' . $sans . ';font-size:15px;line-height:1.7;color:#2a1a22;padding-bottom:26px">Necesito saber si alguien que se siente a la mesa tiene alergias o intolerancias. Te llevará un minuto</div>'
   .   '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#2a1a22"><a href="' . $h($link) . '" style="display:inline-block;padding:16px 28px;font-family:' . $lab . ';font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fbf9f1;text-decoration:none">——&nbsp;&nbsp;Contarte alergias</a></td></tr></table>'
-  .   '<div style="font-family:' . $sans . ';font-size:13px;line-height:1.7;color:#7a6a6f;padding-top:22px">Si ya lo rellenaste al reservar, no hace falta que hagas nada<br>Si es un regalo y aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto</div>'
+  .   '<div style="font-family:' . $sans . ';font-size:13px;line-height:1.7;color:#7a6a6f;padding-top:22px">Si ya lo rellenaste al reservar, no hace falta que hagas nada</div>'
+  . '</td></tr></table></td></tr>'
+  // regalo
+  . '<tr><td class="px" style="padding:40px 56px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-left:1px solid #2a1a22"><tr><td style="padding:4px 0 6px 22px">'
+  .   '<div style="font-family:' . $lab . ';font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#eb4537;padding-bottom:10px">¿Es un regalo?</div>'
+  .   '<div style="font-family:' . $serif . ';font-size:24px;line-height:1.2;color:#2a1a22;padding-bottom:10px">Respóndeme a este correo <em>y te envío la tarjeta</em></div>'
+  .   '<div style="font-family:' . $sans . ';font-size:14px;line-height:1.7;color:#7a6a6f">Dime para quién es y te mando una tarjeta para que se la entregues. Si aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto</div>'
   . '</td></tr></table></td></tr>'
   // cierre
   . '<tr><td class="px" align="center" style="padding:52px 56px 6px;font-family:' . $serif . ';font-style:italic;font-size:30px;line-height:1.2;color:#eb4537">Esta vez, déjate cuidar</td></tr>'
