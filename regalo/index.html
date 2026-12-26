@@ -61,11 +61,12 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
   <p class="k">Tienes un regalo</p>
   <h1>Alguien ha pensado en ti</h1>
   <p class="mesa" id="mesa-name" hidden></p>
-  <p class="t">Tienes un sitio reservado en mi mesa. Antes de cocinar para ti necesito saber un par de cosas para cuidarte bien. Te llevará un minuto</p>
+  <p class="t">Tienes un sitio reservado en mi mesa. Antes de cocinar para ti necesito saber un par de cosas para cuidarte bien, y cómo avisarte de todo. Te llevará un minuto</p>
 
   <form id="f" novalidate>
     <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
     <div class="f"><label for="email">Tu email <small>(para enviarte los últimos detalles)</small></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="tel">Tu teléfono <small>(para avisarte de todo, también del lugar)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
     <div class="f" id="mesa-wrap"><label for="mesa">¿A qué mesa vienes?</label>
       <select id="mesa" name="mesa" required>
         <option value="">Elige una</option>
@@ -136,7 +137,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     e.preventDefault();
     if (f.botcheck.checked) return;
     var err = function (t, el) { msg.className = 'msg err'; msg.textContent = t; if (el) el.focus(); };
-    var bad = ['nombre', 'email', 'mesa'].filter(function (k) { return !f[k].value.trim(); });
+    var bad = ['nombre', 'email', 'tel', 'mesa'].filter(function (k) { return !f[k].value.trim(); });
     if (bad.length) return err('Rellena todos los campos, por favor', f[bad[0]]);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return err('Revisa tu email, por favor', f.email);
     var people = [], miss = null, pend = 0;
@@ -152,7 +153,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     if (!document.getElementById('ok').checked) return err('Necesito que aceptes la política de privacidad');
     var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
     var data = { access_key: KEY, subject: 'Alergias de REGALO · ' + f.mesa.value + ' · ' + f.nombre.value.trim() + ' · ' + people.length + (people.length > 1 ? ' plazas' : ' plaza') + (pend ? ' · FALTAN ' + pend : ''),
-      from_name: 'Web elenarocha.es', replyto: f.email.value.trim(), 'Quien recibe el regalo': f.nombre.value.trim(), Email: f.email.value.trim(), Mesa: f.mesa.value, Plazas: people.length, 'Pendientes de saber': pend ? pend + ' persona(s)' : 'Ninguna', botcheck: '' };
+      from_name: 'Web elenarocha.es', replyto: f.email.value.trim(), 'Quien recibe el regalo': f.nombre.value.trim(), Email: f.email.value.trim(), 'Teléfono': f.tel.value.trim(), Mesa: f.mesa.value, Plazas: people.length, 'Pendientes de saber': pend ? pend + ' persona(s)' : 'Ninguna', botcheck: '' };
     people.forEach(function (x, i) { data['Persona ' + (i + 1)] = x.n + ' · ' + x.t; });
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })

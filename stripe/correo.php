@@ -25,7 +25,7 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
     . "Lugar secreto: te desvelaré la ubicación unas horas antes\n\n"
     . "Para cuidar bien a cada persona que se siente a la mesa necesito saber si hay alergias o intolerancias. Te llevará un minuto:\n$link\n\n"
     . "Si ya lo rellenaste al reservar, no hace falta que hagas nada\n"
-    . "\n¿Es un regalo? Respóndeme a este correo diciéndome para quién es y te envío una tarjeta para que se la entregues. Si aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto\n\n"
+    . "\n¿Es un regalo? En el formulario de alergias marca «Es un regalo» y escribe su nombre: al momento tendrás su tarjeta regalo, en pantalla y en tu correo. Si no sabes sus alergias, con el QR de la tarjeta podrá contármelas\n\n"
     . "Cualquier cosa, responde a este correo\n\nEsta vez, déjate cuidar\n\nElena Rocha\nArtista Gastroescénica\n";
   
   $serif = "'Cormorant Garamond',Georgia,'Times New Roman',serif";
@@ -69,8 +69,8 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
     // regalo
     . '<tr><td class="px" style="padding:40px 56px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-left:1px solid #2a1a22"><tr><td style="padding:4px 0 6px 22px">'
     .   '<div style="font-family:' . $lab . ';font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#eb4537;padding-bottom:10px">¿Es un regalo?</div>'
-    .   '<div style="font-family:' . $serif . ';font-size:24px;line-height:1.2;color:#2a1a22;padding-bottom:10px">Respóndeme a este correo <em>y te envío la tarjeta</em></div>'
-    .   '<div style="font-family:' . $sans . ';font-size:14px;line-height:1.7;color:#7a6a6f">Dime para quién es y te mando una tarjeta para que se la entregues. Si aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto</div>'
+    .   '<div style="font-family:' . $serif . ';font-size:24px;line-height:1.2;color:#2a1a22;padding-bottom:10px">Tu tarjeta regalo, <em>con su nombre</em></div>'
+    .   '<div style="font-family:' . $sans . ';font-size:14px;line-height:1.7;color:#7a6a6f">En el formulario de alergias marca «Es un regalo» y escribe su nombre: al momento tendrás su tarjeta regalo, en pantalla y en tu correo. Si no sabes sus alergias, con el QR de la tarjeta podrá contármelas</div>'
     . '</td></tr></table></td></tr>'
     // cierre
     . '<tr><td class="px" align="center" style="padding:52px 56px 6px;font-family:' . $serif . ';font-style:italic;font-size:30px;line-height:1.2;color:#eb4537">Esta vez, déjate cuidar</td></tr>'
@@ -94,5 +94,40 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
   $msg = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($txt))
     . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$b--\r\n";
   if (getenv('ER_DRYRUN')) { file_put_contents(getenv('ER_DRYRUN'), "To: $email\nSubject: $asunto\n$headers\n\n$txt\n=====\n$html"); return true; }
+  return mail($email, mb_encode_mimeheader($asunto, 'UTF-8'), $msg, $headers, '-f' . REMITENTE);
+}
+
+// Correo con las tarjetas regalo adjuntas (y vistas dentro del correo)
+function correo_tarjetas($email, $mesaId, $tarjetas) {
+  $M = []; foreach (mesas() as $m) $M[$m['id']] = $m; $mesa = $M[$mesaId];
+  $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
+  $lista = array_map(function ($t) { return $t['nombre']; }, $tarjetas);
+  $quien = count($lista) > 1 ? implode(', ', array_slice($lista, 0, -1)) . ' y ' . end($lista) : $lista[0];
+  $asunto = 'Tu tarjeta regalo para ' . $quien . ' · ' . $mesa['nombre'];
+  $serif = "'Cormorant Garamond',Georgia,'Times New Roman',serif"; $sans = "Arimo,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  $lab = "'Bricolage Grotesque',Arimo,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  $imgs = ''; foreach ($tarjetas as $i => $t) $imgs .= '<tr><td style="padding:0 40px 24px"><img src="cid:tarjeta' . $i . '" width="520" alt="Tarjeta regalo para ' . $h($t['nombre']) . '" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border:0"></td></tr>';
+  $html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe9d8">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#efe9d8"><tr><td align="center" style="padding:32px 12px">'
+    . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#fbf9f1">'
+    . '<tr><td align="center" style="padding:40px 24px 28px"><img src="' . WEB . '/img/mail/logo.png" width="170" alt="Elena Rocha" style="display:block;width:170px;height:auto;border:0"></td></tr>'
+    . '<tr><td align="center" style="padding:0 40px 6px;font-family:' . $lab . ';font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#eb4537">Tarjeta regalo</td></tr>'
+    . '<tr><td align="center" style="padding:6px 40px 14px;font-family:' . $serif . ';font-size:36px;line-height:1.1;color:#2a1a22">Aquí tienes tu regalo <em style="color:#eb4537">para ' . $h($quien) . '</em></td></tr>'
+    . '<tr><td align="center" style="padding:0 48px 30px;font-family:' . $sans . ';font-size:15px;line-height:1.7;color:#2a1a22">Va adjunta para que la imprimas o la envíes por WhatsApp. Con el QR de la tarjeta podrá contarme sus alergias e intolerancias y dejarme su teléfono para avisarle de todo</td></tr>'
+    . $imgs
+    . '<tr><td align="center" style="padding:10px 48px 44px;font-family:' . $serif . ';font-style:italic;font-size:26px;color:#eb4537">Esta vez, déjate cuidar</td></tr>'
+    . '</table></td></tr></table></body></html>';
+  $txt = "Aquí tienes tu regalo para $quien\n\nVa adjunta la tarjeta para que la imprimas o la envíes por WhatsApp. Con el QR podrá contarme sus alergias e intolerancias y dejarme su teléfono para avisarle de todo\n\nEsta vez, déjate cuidar\nElena Rocha\n";
+  $mix = 'm_' . bin2hex(random_bytes(8)); $rel = 'r_' . bin2hex(random_bytes(8)); $alt = 'a_' . bin2hex(random_bytes(8));
+  $headers = implode("\r\n", ['From: ' . mb_encode_mimeheader('Elena Rocha', 'UTF-8') . ' <' . REMITENTE . '>', 'Reply-To: ' . REMITENTE, 'Bcc: ' . REMITENTE, 'MIME-Version: 1.0', 'Content-Type: multipart/related; boundary="' . $rel . '"']);
+  $msg = "--$rel\r\nContent-Type: multipart/alternative; boundary=\"$alt\"\r\n\r\n"
+    . "--$alt\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($txt))
+    . "--$alt\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$alt--\r\n";
+  foreach ($tarjetas as $i => $t) {
+    $fn = 'Tarjeta regalo ' . preg_replace('/[^\p{L}\p{N} \-]/u', '', $t['nombre']) . '.jpg';
+    $msg .= "--$rel\r\nContent-Type: image/jpeg; name=\"" . mb_encode_mimeheader($fn, 'UTF-8') . "\"\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <tarjeta$i>\r\nContent-Disposition: inline; filename=\"" . mb_encode_mimeheader($fn, 'UTF-8') . "\"\r\n\r\n" . chunk_split(base64_encode($t['jpg']));
+  }
+  $msg .= "--$rel--\r\n";
+  if (getenv('ER_DRYRUN')) { file_put_contents(getenv('ER_DRYRUN'), "To: $email\nSubject: $asunto\n$headers\n\n$msg"); return true; }
   return mail($email, mb_encode_mimeheader($asunto, 'UTF-8'), $msg, $headers, '-f' . REMITENTE);
 }

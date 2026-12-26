@@ -51,6 +51,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 .p.nose .f-al{display:none}
 .nota{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
 .p .nota{display:none}.p.nose .nota{display:block}
+.cards{display:grid;gap:22px;margin:26px 0 10px}.cards h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:28px}.tj{margin:0;display:grid;gap:12px;justify-items:center}.tj img{width:100%;max-width:420px;height:auto;box-shadow:0 8px 24px #0002}.tj .btn{color:var(--ink);text-decoration:none;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:15px}
 [hidden]{display:none!important}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){main{animation:none}}
@@ -75,7 +76,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     <div class="f"><label for="n">¿Cuántas plazas has reservado?</label>
       <select id="n" name="n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
     <label class="consent gift"><input type="checkbox" id="regalo"><span>Es un regalo</span></label>
-    <p class="nota" id="regalo-nota" hidden>Si no sabes sus alergias, marca «Aún no lo sé» y no pasa nada: la tarjeta de regalo le invita a escribirme y, si no, te lo pregunto yo unos días antes, sin estropear la sorpresa</p>
+    <p class="nota" id="regalo-nota" hidden>Escribe el nombre de cada persona y al enviar tendrás su tarjeta regalo con su nombre, aquí y en tu correo. Si no sabes sus alergias, marca «Aún no lo sé»: con el QR de la tarjeta podrá contármelas</p>
     <div class="ppl" id="ppl"></div>
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Elena Rocha use estos datos solo para preparar mi experiencia, según la <a href="/#legal" target="_blank" rel="noopener">política de privacidad</a></span></label>
@@ -86,6 +87,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
   <div class="done" id="done" hidden>
     <h2>Recibido</h2>
     <p id="done-t">Lo tendré en cuenta al preparar la mesa. Unos días antes te escribiré con los últimos detalles</p>
+    <div id="cards" class="cards" hidden></div>
     <p class="c">Esta vez, déjate cuidar</p>
   </div>
 
@@ -134,6 +136,21 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
   nsel.addEventListener('change', build);
   rg.addEventListener('change', function () { document.getElementById('regalo-nota').hidden = !rg.checked; label(); });
   build();
+  function tarjetas() {
+    var names = [].map.call(ppl.querySelectorAll('.nm'), function (i) { return i.value.trim(); }).filter(Boolean);
+    if (!names.length) return;
+    var box = document.getElementById('cards'); box.hidden = false; box.innerHTML = '<p class="nota">Preparando tu tarjeta regalo…</p>';
+    fetch('/stripe/regalo.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.email.value.trim(), mesa: f.mesa.value, nombres: names }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) { box.innerHTML = '<p class="nota">' + (d.motivo === 'sin_pago' ? 'Aún no encuentro tu pago con este email. En cuanto lo confirme te enviaré la tarjeta regalo por correo' : 'No he podido preparar la tarjeta ahora. Te la enviaré por correo') + '</p>'; return; }
+        box.innerHTML = '<h3>Tu tarjeta regalo</h3><p class="nota">' + (d.enviado ? 'También te la he enviado por correo' : '') + '</p>' + d.tarjetas.map(function (t) {
+          var safe = t.nombre.replace(/[^\p{L}\p{N} -]/gu, '');
+          return '<figure class="tj"><img src="' + t.img + '" alt="Tarjeta regalo para ' + safe + '"><a class="btn" href="' + t.img + '" download="Tarjeta regalo ' + safe + '.jpg">—— Guardar la tarjeta de ' + safe + '</a></figure>';
+        }).join('');
+      })
+      .catch(function () { box.innerHTML = '<p class="nota">No he podido preparar la tarjeta ahora. Te la enviaré por correo</p>'; });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (f.botcheck.checked) return;
@@ -160,7 +177,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
       .then(function (r) { return r.json(); })
       .then(function (d) { if (!d.success) throw 0; f.hidden = true;
         if (pend) document.getElementById('done-t').textContent = 'Lo tendré en cuenta al preparar la mesa. Lo que aún no sepas, me lo cuentas cuando puedas en info@elenarocha.es, y si no, te lo pregunto yo unos días antes';
-        document.getElementById('done').hidden = false; })
+        document.getElementById('done').hidden = false;
+        if (rg.checked) tarjetas(); })
       .catch(function () { msg.className = 'msg err'; msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
   });
 })();

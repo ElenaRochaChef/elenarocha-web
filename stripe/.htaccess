@@ -1,7 +1,7 @@
-# Solo se puede llamar a webhook.php, plazas.php y enviar.php; el resto (clave, registro y plantilla) queda cerrado
+# Solo se puede llamar a webhook.php, plazas.php, enviar.php y regalo.php; el resto (clave, registro, plantillas) queda cerrado
 <FilesMatch ".*">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(webhook|plazas|enviar|info-gd)\.php$">
+<FilesMatch "^(webhook|plazas|enviar|regalo)\.php$">
   Require all granted
 </FilesMatch>
