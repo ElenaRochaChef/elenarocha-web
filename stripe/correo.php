@@ -131,3 +131,16 @@ function correo_tarjetas($email, $mesaId, $tarjetas) {
   if (getenv('ER_DRYRUN')) { file_put_contents(getenv('ER_DRYRUN'), "To: $email\nSubject: $asunto\n$headers\n\n$msg"); return true; }
   return mail($email, mb_encode_mimeheader($asunto, 'UTF-8'), $msg, $headers, '-f' . REMITENTE);
 }
+
+// Aviso interno a Elena: quedan pocas plazas (o ninguna)
+function aviso_pocas_plazas($mesa, $est, $vendidasAhora) {
+  $q = (int) $est['quedan'];
+  $asunto = $q <= 0 ? '¡Agotada! ' . $mesa['nombre'] : ($q === 1 ? 'Queda 1 plaza · ' . $mesa['nombre'] : 'Quedan ' . $q . ' plazas · ' . $mesa['nombre']);
+  $txt = "Hola, Elena\n\nAcaba de entrar una reserva de $vendidasAhora " . ($vendidasAhora == 1 ? 'plaza' : 'plazas') . " para " . $mesa['nombre'] . " (" . $mesa['dia'] . ")\n\n"
+    . ($q <= 0 ? "La mesa está COMPLETA: " . $est['vendidas'] . " de " . $est['total'] . " plazas ocupadas. La web ya muestra «Plazas agotadas»\n\nAcuérdate de desactivar el enlace de pago en Stripe (Enlaces de pago → esa mesa → Desactivar), para que nadie pueda pagar desde un enlace guardado\n"
+              : ($q === 1 ? "Solo queda 1 plaza" : "Solo quedan $q plazas") . " (" . $est['vendidas'] . " de " . $est['total'] . " ocupadas)\n")
+    . "\nPuedes verlo cuando quieras en " . WEB . "/stripe/plazas.php\n";
+  $headers = implode("\r\n", ['From: ' . mb_encode_mimeheader('Web Elena Rocha', 'UTF-8') . ' <' . REMITENTE . '>', 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64']);
+  if (getenv('ER_DRYRUN_AVISO')) { file_put_contents(getenv('ER_DRYRUN_AVISO'), "Subject: $asunto\n\n$txt"); return true; }
+  return mail(REMITENTE, mb_encode_mimeheader($asunto, 'UTF-8'), chunk_split(base64_encode($txt)), $headers, '-f' . REMITENTE);
+}

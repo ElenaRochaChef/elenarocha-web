@@ -66,6 +66,12 @@ if ($mesa && !is_file($cmark)) {
   if ($fp) fclose($fp);
 }
 
+// Aviso a Elena cuando quedan 2 plazas o menos en esa mesa (una vez por pago)
+if ($mesa && !is_file($mark)) {
+  require_once __DIR__ . '/plazas-lib.php';
+  $est = plazas_estado()[$mesa['id']] ?? null;
+  if ($est && $est['quedan'] <= 2) aviso_pocas_plazas($mesa, $est, $plazas);
+}
 if (!correo_reserva($email, $nombre, $mesa, $plazas)) fin(500, 'no enviado'); // Stripe lo reintentará
 @file_put_contents($mark, date('c') . ' ' . $email . ' ' . ($mesa['id'] ?? '?') . ' x' . $plazas);
 fin(200, 'ok');
