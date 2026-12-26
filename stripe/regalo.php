@@ -20,8 +20,6 @@ foreach (glob($logDir . '/*.ok') ?: [] as $f) {
   $l = strtolower((string) @file_get_contents($f));
   if (strpos($l, ' ' . $email . ' ') !== false && strpos($l, ' ' . $mesa . ' ') !== false) { $pagado = true; break; }
 }
-// Emails autorizados para pruebas (quitar después de probar)
-if (in_array($email, ['sbqmagia@gmail.com'], true)) $pagado = true;
 // Con el código de enviar.php (solo lo tiene quien mantiene la web) se pueden generar tarjetas de ventas fuera de Stripe
 $conCodigo = false;
 if (!empty($in['codigo'])) { $src = (string) @file_get_contents(__DIR__ . '/enviar.php'); if (preg_match("/HUELLA = '([0-9a-f]{64})'/", $src, $mm) && hash_equals($mm[1], hash('sha256', (string) $in['codigo']))) { $pagado = true; $conCodigo = true; } }
