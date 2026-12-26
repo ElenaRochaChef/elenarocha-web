@@ -22,7 +22,7 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
   $asunto = 'Tu sitio en ' . ($mesa ? ($mesa['id'] === 'cena' ? 'la ' : 'el ') . $mesa['nombre'] : 'mi mesa');
   
   $txt = "$saludo\n\nYa tienes tu sitio en la mesa\n\n$titulo" . ($cuando ? "\n$cuando" : '') . "\n$plz\n\n"
-    . "Lugar secreto: te desvelaré la ubicación la víspera\n\n"
+    . "Lugar secreto: te desvelaré la ubicación unas horas antes\n\n"
     . "Para cuidar bien a cada persona que se siente a la mesa necesito saber si hay alergias o intolerancias. Te llevará un minuto:\n$link\n\n"
     . "Si ya lo rellenaste al reservar, no hace falta que hagas nada\n"
     . "\n¿Es un regalo? Respóndeme a este correo diciéndome para quién es y te envío una tarjeta para que se la entregues. Si aún no sabes sus alergias, no pasa nada: unos días antes te lo pregunto\n\n"
@@ -56,7 +56,7 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
     . '<tr><td class="px" style="padding:0 56px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #2a1a22;border-bottom:1px solid #2a1a22">'
     .   ($mesa ? $fila('Mesa', $h($titulo)) . $fila('Cuándo', $h($cuando)) : '')
     .   $fila('Plazas', $h((string) $plazas))
-    .   $fila('Dónde', 'Lugar secreto<br><span style="font-family:' . $sans . ';font-size:14px;color:#7a6a6f">Te desvelo la ubicación la víspera</span>', true)
+    .   $fila('Dónde', 'Lugar secreto<br><span style="font-family:' . $sans . ';font-size:14px;color:#7a6a6f">Te desvelo la ubicación unas horas antes</span>', true)
     . '</table></td></tr>'
     // alergias
     . '<tr><td class="px" style="padding:48px 56px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2ecd9"><tr><td class="card" style="padding:34px 32px 36px">'
