@@ -20,6 +20,9 @@ foreach (glob($logDir . '/*.ok') ?: [] as $f) {
   $l = strtolower((string) @file_get_contents($f));
   if (strpos($l, ' ' . $email . ' ') !== false && strpos($l, ' ' . $mesa . ' ') !== false) { $pagado = true; break; }
 }
+// Con el código de enviar.php (solo lo tiene quien mantiene la web) se pueden generar tarjetas de ventas fuera de Stripe
+$conCodigo = false;
+if (!empty($in['codigo'])) { $src = (string) @file_get_contents(__DIR__ . '/enviar.php'); if (preg_match("/HUELLA = '([0-9a-f]{64})'/", $src, $mm) && hash_equals($mm[1], hash('sha256', (string) $in['codigo']))) { $pagado = true; $conCodigo = true; } }
 if (!$pagado) sal(['ok' => false, 'motivo' => 'sin_pago']);
 
 // Límite: como mucho 16 tarjetas por email
@@ -33,5 +36,5 @@ require __DIR__ . '/correo.php';
 $tarjetas = [];
 foreach ($nombres as $n) { $jpg = tarjeta_jpg($mesa, $n); if ($jpg) $tarjetas[] = ['nombre' => $n, 'jpg' => $jpg]; }
 if (!$tarjetas) sal(['ok' => false, 'motivo' => 'error'], 500);
-$enviado = correo_tarjetas($email, $mesa, $tarjetas);
+$enviado = ($conCodigo && empty($in['enviar'])) ? false : correo_tarjetas($email, $mesa, $tarjetas);
 sal(['ok' => true, 'enviado' => $enviado, 'tarjetas' => array_map(function ($t) { return ['nombre' => $t['nombre'], 'img' => 'data:image/jpeg;base64,' . base64_encode($t['jpg'])]; }, $tarjetas)]);
