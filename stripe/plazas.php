@@ -14,4 +14,8 @@ foreach ($AFORO as $k => $total) {
   $vend = max(0, (int) ($v[$k] ?? 0) + (int) ($AJUSTES[$k] ?? 0));
   $out[$k] = ['total' => $total, 'vendidas' => $vend, 'quedan' => max(0, $total - $vend)];
 }
+// Cuántas tarjetas regalo se han generado (solo totales, sin datos personales)
+$tj = 0; $pers = 0;
+foreach (glob(__DIR__ . '/_log/regalo-*.n') ?: [] as $g) { $tj += (int) @file_get_contents($g); $pers++; }
+$out['tarjetas_regalo'] = ['tarjetas' => $tj, 'compradores' => $pers];
 echo json_encode($out);
