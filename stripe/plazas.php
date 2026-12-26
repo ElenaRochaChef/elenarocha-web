@@ -4,6 +4,7 @@
 require __DIR__ . '/plazas-lib.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
+header('Access-Control-Allow-Origin: *'); // la web de Sergio muestra también las plazas que quedan
 $out = plazas_estado();
 // Cuántas tarjetas regalo se han generado (solo totales, sin datos personales)
 $tj = 0; $pers = 0;
