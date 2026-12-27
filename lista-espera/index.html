@@ -109,9 +109,12 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
     var data = { access_key: KEY, subject: 'LISTA DE ESPERA · ' + f.mesa.value + ' · ' + f.nombre.value.trim() + ' · ' + f.n.value + (f.n.value === '1' ? ' plaza' : ' plazas'),
       from_name: 'Web elenarocha.es', replyto: f.email.value.trim(), Nombre: f.nombre.value.trim(), Email: f.email.value.trim(), 'Teléfono': f.tel.value.trim(), Mesa: f.mesa.value, Plazas: f.n.value, botcheck: '' };
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+    var mine = { nombre: f.nombre.value.trim(), email: f.email.value.trim(), tel: f.tel.value.trim(), mesa: f.mesa.value, n: f.n.value, botcheck: '' };
+    var web3 = function () { return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.success) throw 0; }); };
+    fetch('/stripe/espera.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mine) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d.success) throw 0; f.hidden = true; document.getElementById('done').hidden = false; })
+      .then(function (d) { if (!d.ok) return web3(); }, web3)
+      .then(function () { f.hidden = true; document.getElementById('done').hidden = false; })
       .catch(function () { msg.className = 'msg err'; msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
   });
 })();
