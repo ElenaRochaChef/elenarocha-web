@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lista de espera · Elena Rocha</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Bricolage+Grotesque:wght@300;400&family=Arimo&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fbf9f1;--card:#f2ecd9;--ink:#2a1a22;--soft:#4a3a40;--muted:#7a6a6f;--poppy:#eb4537;--line:rgba(42,26,34,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Arimo',Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:56px max(20px,env(safe-area-inset-left,0px)) 56px max(20px,env(safe-area-inset-right,0px))}
+main{width:min(560px,100%);display:grid;gap:22px;animation:in 1s ease both}
+.k{margin:0;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,68px);line-height:1}
+.mesa{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;color:var(--poppy)}
+.t{margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:48ch}
+form{display:grid;gap:18px;margin-top:6px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.f{display:grid;gap:7px}
+label{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink)}
+label small{color:var(--muted);letter-spacing:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;width:100%}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-family:'Arimo',Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.consent input{width:auto;margin-top:3px;accent-color:var(--poppy)}
+.consent a{color:inherit}
+.gift{color:var(--ink);font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button{appearance:none;border:0;background:none;padding:6px 0;justify-self:start;display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:17px;color:var(--ink);cursor:pointer}
+button::before{content:"";width:26px;height:1px;background:currentColor;transition:width .35s}
+button:hover{color:var(--poppy)}button:hover::before{width:48px}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.msg.err{color:#b3261e}
+.done{display:grid;gap:14px;padding:clamp(24px,5vw,40px);background:var(--card)}
+.done h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:36px;line-height:1.05}
+.done p{margin:0;font-size:15px;line-height:1.7;color:var(--soft)}
+.c{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:var(--poppy)}
+a.back{display:inline-flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:300;font-size:15px;color:var(--ink);text-decoration:none}
+a.back::before{content:"";width:26px;height:1px;background:currentColor}
+.firma{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;margin:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+.ppl{display:grid;gap:14px}
+.p{display:grid;gap:12px;padding:18px 18px 20px;background:var(--paper);border-left:1px solid var(--ink)}
+.p h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:22px}
+.p input,.p textarea{background:#fff}
+.p textarea{min-height:64px}
+.p.nose .f-al{display:none}
+.nota{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.p .nota{display:none}.p.nose .nota{display:block}
+.cards{display:grid;gap:22px;margin:26px 0 10px}.cards h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:28px}.tj{margin:0;display:grid;gap:12px;justify-items:center}.tj img{width:100%;max-width:420px;height:auto;box-shadow:0 8px 24px #0002}.tj .btn{color:var(--ink);text-decoration:none;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:15px}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Plazas agotadas</p>
+  <h1>Lista de espera</h1>
+  <p class="mesa" id="mesa-name">Cena Clandestina con Magia · Sábado 27 de febrero</p>
+  <p class="t">Todas las plazas están ocupadas, pero a veces alguien no puede venir. Déjame tus datos y, si se libera un sitio, te aviso a ti primero</p>
+
+  <form id="f" novalidate>
+    <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+    <div class="f"><label for="email">Tu email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="tel">Tu teléfono <small>(para avisarte rápido)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+    <div class="f"><label for="mesa">Mesa</label>
+      <select id="mesa" name="mesa" required>
+        <option>Cena Clandestina con Magia · Sábado 27 de febrero</option>
+        <option>Brunch de Autora · Domingo 10 de enero</option>
+      </select></div>
+    <div class="f"><label for="n">¿Cuántas plazas buscas?</label>
+      <select id="n" name="n"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que Elena Rocha use estos datos solo para avisarme si se libera una plaza, según la <a href="/#legal" target="_blank" rel="noopener">política de privacidad</a></span></label>
+    <button type="submit">Apuntarme a la lista de espera</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>Ya estás en la lista</h2>
+    <p>Si se libera un sitio, serás de las primeras personas en saberlo</p>
+    <p class="c">Esta vez, déjate cuidar</p>
+  </div>
+
+  <a class="back" href="/">Volver a la web</a>
+  <p class="firma">Elena Rocha</p>
+</main>
+<script>
+(function () {
+  var KEY = 'ba4adff6-82da-4d93-ad25-bdf3c60f74d7';
+  var f = document.getElementById('f'), msg = document.getElementById('msg');
+  var q = new URLSearchParams(location.search);
+  if (q.get('mesa') === 'brunch') f.mesa.selectedIndex = 1;
+  function upd() { document.getElementById('mesa-name').textContent = f.mesa.value; }
+  f.mesa.addEventListener('change', upd); upd();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f.botcheck.checked) return;
+    var err = function (t, el) { msg.className = 'msg err'; msg.textContent = t; if (el) el.focus(); };
+    var bad = ['nombre', 'email', 'tel'].filter(function (k) { return !f[k].value.trim(); });
+    if (bad.length) return err('Rellena todos los campos, por favor', f[bad[0]]);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return err('Revisa tu email, por favor', f.email);
+    if (!document.getElementById('ok').checked) return err('Necesito que aceptes la política de privacidad');
+    var b = f.querySelector('button'); b.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
+    var data = { access_key: KEY, subject: 'LISTA DE ESPERA · ' + f.mesa.value + ' · ' + f.nombre.value.trim() + ' · ' + f.n.value + (f.n.value === '1' ? ' plaza' : ' plazas'),
+      from_name: 'Web elenarocha.es', replyto: f.email.value.trim(), Nombre: f.nombre.value.trim(), Email: f.email.value.trim(), 'Teléfono': f.tel.value.trim(), Mesa: f.mesa.value, Plazas: f.n.value, botcheck: '' };
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.success) throw 0; f.hidden = true; document.getElementById('done').hidden = false; })
+      .catch(function () { msg.className = 'msg err'; msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

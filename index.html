@@ -1361,12 +1361,12 @@ img { max-width: 100%; display: block; }
       var row = document.getElementById('fila-' + p.id);
       if (row) {
         var b = row.querySelector('.mr-open'); if (b && (q <= 0 || q <= 6)) { b.textContent = txt; b.classList.toggle('off', q <= 0); }
-        if (q <= 0) { var c = row.querySelector('.mr-text .cta'); if (c) c.textContent = 'Descubre la experiencia'; }
+        if (q <= 0) { var c = row.querySelector('.mr-text .cta'); if (c) c.textContent = 'Apúntate a la lista de espera'; }
       }
       if (current === 'land' && location.hash.slice(1) === p.id) {
         var L = V.land;
         if (q <= 0) {
-          L.querySelectorAll('a.cta[href="' + buy + '"]').forEach(function (a) { var sp = document.createElement('span'); sp.className = 'cta cta-off'; sp.textContent = 'Plazas agotadas'; a.replaceWith(sp); });
+          L.querySelectorAll('a.cta[href="' + buy + '"]').forEach(function (a) { a.href = '/lista-espera/?mesa=' + p.stock; a.removeAttribute('target'); a.textContent = 'Apúntate a la lista de espera'; });
           L.querySelectorAll('.lh-gift, .lgift').forEach(function (e) { e.remove(); });
         }
         if (q <= 0 || q <= 6) L.querySelectorAll('.lh-seats, .lend-note').forEach(function (e) { e.textContent = txt; });
