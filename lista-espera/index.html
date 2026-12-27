@@ -55,6 +55,15 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 [hidden]{display:none!important}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){main{animation:none}}
+
+.done .la { margin: 30px 0 8px; padding: 26px 0 0; border-top: 1px solid var(--poppy) }
+.done #la { padding: 0; margin: 0; background: none; border: 0; max-width: none }
+.done #la button { margin-left: 0 }
+.done .la-k { font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--poppy); margin: 0 0 10px }
+.done .la-t { font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1.2; margin: 0 0 10px; color: var(--ink) }
+.done .la-p { margin: 0 0 18px; color: var(--muted) }
+#la label[for] { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; letter-spacing: .04em; margin-bottom: 6px }
+#la input[type=email] { width: 100%; box-sizing: border-box; margin-bottom: 14px }
 </style>
 </head>
 <body>
@@ -82,8 +91,24 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
   </form>
 
   <div class="done" id="done" hidden>
-    <h2>Ya estás en la lista</h2>
-    <p>Si se libera un sitio, serás de las primeras personas en saberlo</p>
+    <h2>Gracias por apuntarte a la lista de espera</h2>
+    <p>Si alguien no puede venir, te avisaremos. Y si sale otra <span id="otra">Cena Clandestina</span>, también serás de las primeras en saberlo</p>
+    <div class="la">
+      <p class="la-k">El Libre Albedrío</p>
+      <p class="la-t">¿Quieres ser la primera en enterarte de todas las experiencias de Elena Rocha?</p>
+      <p class="la-p">Apúntate al Libre Albedrío, mi newsletter. Un correo de vez en cuando y acceso prioritario a cada mesa nueva</p>
+      <form id="la" novalidate>
+        <label for="la-email">Tu email</label>
+        <input id="la-email" type="email" autocomplete="email" placeholder="nombre@correo.com">
+        <label class="consent"><input type="checkbox" id="la-ok"><span>He leído la <a href="/#privacidad" target="_blank" rel="noopener">política de privacidad</a> y quiero recibir El Libre Albedrío</span></label>
+        <button type="submit">Apúntame al Libre Albedrío</button>
+        <p class="msg" id="la-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div id="la-done" hidden>
+        <p class="la-t">Ya casi estás dentro</p>
+        <p class="la-p">Te acabo de enviar un correo. Pulsa el enlace para confirmar y ya estarás dentro. Si no lo ves, mira en spam o en promociones</p>
+      </div>
+    </div>
     <p class="c">Esta vez, déjate cuidar</p>
   </div>
 
@@ -98,6 +123,18 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
   if (q.get('mesa') === 'brunch') f.mesa.selectedIndex = 1;
   function upd() { document.getElementById('mesa-name').textContent = f.mesa.value; }
   f.mesa.addEventListener('change', upd); upd();
+  var la = document.getElementById('la'), lm = document.getElementById('la-msg');
+  la.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = la.querySelector('#la-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { lm.className = 'msg err'; lm.textContent = 'Revisa tu email, por favor'; return; }
+    if (!document.getElementById('la-ok').checked) { lm.className = 'msg err'; lm.textContent = 'Marca la casilla de la política de privacidad para poder entrar'; return; }
+    var b = la.querySelector('button'); b.disabled = true; lm.className = 'msg'; lm.textContent = 'Un momento…';
+    var fd = new FormData(); fd.append('EMAIL', v); fd.append('email_address_check', ''); fd.append('locale', 'es');
+    fetch('https://969511ba.sibforms.com/serve/MUIFAJUmbRPwWXdy30Y8yQVLm-jh_D_u-FbwiAtya8o7odLBSspOJyeCZfD7ZGKQL81aUSdPtxUs1hb-p9KiMm5YDtaPgH1wzUAxHpyifvJuft8RFpsczWwQbFJw0xpV9uqulFz3eKJeh5Gw9L8TN8e3M1KDnr9GX_ig0e71kDUetV5xmYM3O_NgexC2HBuGfOe7ds5y-yHFIaSf?isAjax=1', { method: 'POST', mode: 'no-cors', body: fd })
+      .then(function () { la.hidden = true; document.getElementById('la-done').hidden = false; })
+      .catch(function () { lm.className = 'msg err'; lm.textContent = 'Algo no ha ido bien. Inténtalo de nuevo en un momento'; b.disabled = false; });
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (f.botcheck.checked) return;
@@ -114,7 +151,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     fetch('/stripe/espera.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mine) })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (!d.ok) return web3(); }, web3)
-      .then(function () { f.hidden = true; document.getElementById('done').hidden = false; })
+      .then(function () { document.getElementById('otra').textContent = /brunch/i.test(f.mesa.value) ? 'mesa de Brunch' : 'Cena Clandestina'; document.getElementById('la-email').value = f.email.value.trim(); f.hidden = true; document.querySelector('.t').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
       .catch(function () { msg.className = 'msg err'; msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a info@elenarocha.es'; b.disabled = false; });
   });
 })();
