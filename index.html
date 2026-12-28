@@ -932,7 +932,7 @@ img { max-width: 100%; display: block; }
       forwho: 'Para quien necesita una mañana sin obligaciones. Para regalar a alguien que se lo merece. Para conocer gente bonita alrededor de una mesa',
       quotes: [['El nivel de detalle es realmente conmovedor. Pocas veces puede vivirse una experiencia así', 'Cristina'], ['Lo tuvo todo: buen ambiente, buena conversación, buena compañía y mejor comida. Ha sido nuestra primera vez, pero no será la última', 'Víctor']],
       desc: 'Una pequeña resistencia a las prisas del mundo. Una mesa compartida donde el tiempo se detiene y la cocina artesana, local y de temporada se convierte en relato|Cinco pases gastronómicos que invitan a sentir, disfrutar sin reloj, dejarse cuidar y recordar que sentarse a la mesa también es una forma de dar amor',
-      fotos: ['img/brunch-01.webp', 'img/brunch-02.webp', 'img/brunch-03.webp', 'img/brunch-04.webp', 'img/brunch-05.webp', 'img/brunch-06.webp', 'img/brunch-07.webp', 'img/brunch-08.webp', 'img/brunch-09.webp', 'img/brunch-10.webp', 'img/brunch-11.webp', 'img/brunch-12.webp', 'img/brunch-13.webp'], listSkip: ['img/brunch-07.webp'],
+      fotos: ['img/brunch-01.webp', 'img/brunch-02.webp', 'img/brunch-03.webp', 'img/brunch-04.webp', 'img/brunch-05.webp', 'img/brunch-06.webp', 'img/brunch-07.webp', 'img/brunch-08.webp', 'img/brunch-09.webp', 'img/brunch-10.webp', 'img/brunch-11.webp', 'img/brunch-12.webp', 'img/brunch-13.webp'], listSkip: ['img/brunch-07.webp'], video: 'img/brunch-video.mp4',
       alts: ['Bol de higos, arándanos y granola con una flor de gloriosa', 'Elena colocando las cartas en la mesa', 'Bebida de fresa con infusión azul', 'Mesa larga bajo flores de papel', 'Plato de cremas de colores con flores', 'Manos estirando la masa', 'Cuatro lattes de colores', 'Elena emplatando', 'Copa de yogur, mango y granola', 'Rallando queso sobre una tosta', 'Mojando pan en la crema', 'Sirviendo fruta en las copas', 'Terminando las tostas con yema'] },
     { id: 'merienda-literaria', name: 'Merienda Literaria', cta: 'Reserva tu sitio y trae tu libro', msg: 'Hola Elena, me gustaría reservar sitio en la próxima Merienda Literaria',
       tagline: 'Un encuentro secreto donde la literatura se saborea',
@@ -1057,7 +1057,7 @@ img { max-width: 100%; display: block; }
     }).join('');
 
   // LANDING de cada mesa
-  var VD = { 'img/campo-v-sillas.mp4': '16 / 9', 'img/campo-v-manos.mp4': '16 / 9', 'img/campo-v-encaje.mp4': '3 / 4', 'img/campo-v-camino.mp4': '9 / 16', 'img/campo-v-mesa.mp4': '9 / 16', 'img/campo-video.mp4': '9 / 16', 'img/cena-video.mp4': '848 / 480' };
+  var VD = { 'img/campo-v-sillas.mp4': '16 / 9', 'img/campo-v-manos.mp4': '16 / 9', 'img/campo-v-encaje.mp4': '3 / 4', 'img/campo-v-camino.mp4': '9 / 16', 'img/campo-v-mesa.mp4': '9 / 16', 'img/campo-video.mp4': '9 / 16', 'img/cena-video.mp4': '848 / 480', 'img/brunch-video.mp4': '9 / 16' };
   function rich(t) { return esc(t).replace(/\*(.+?)\*/g, '<em class="red">$1</em>'); }
   function nextDates(p) { var now = Date.now(); return (p.dates || []).filter(function (d) { return new Date(d.end).getTime() > now; }); }
   function landing(id) {
