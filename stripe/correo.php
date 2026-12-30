@@ -79,7 +79,7 @@ $h = function ($x) { return htmlspecialchars($x, ENT_QUOTES, 'UTF-8'); };
     . '<tr><td align="center" style="background:#1c1714;padding:30px 24px 32px">'
     .   '<div style="font-family:' . $serif . ';font-size:20px;line-height:1.1;color:#fbf9f1">Elena Rocha</div>'
     .   '<div style="font-family:' . $lab . ';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b9aca5;padding:8px 0 16px">Extremadura · España / Portugal · Latinoamérica</div>'
-    .   '<div style="font-family:' . $lab . ';font-size:11px;letter-spacing:2px;text-transform:uppercase"><a href="' . WEB . '" style="color:#fbf9f1;text-decoration:none">elenarocha.es</a>&nbsp;&nbsp;<span style="color:#7a6a6f">·</span>&nbsp;&nbsp;<a href="https://www.instagram.com/elenarocha_chefprivada/" style="color:#fbf9f1;text-decoration:none">Instagram</a></div>'
+    .   '<div style="font-family:' . $lab . ';font-size:11px;letter-spacing:2px;text-transform:uppercase"><a href="' . WEB . '" style="color:#fbf9f1;text-decoration:none">elenarocha.es</a>&nbsp;&nbsp;<span style="color:#7a6a6f">·</span>&nbsp;&nbsp;<a href="https://www.instagram.com/elenarocha_artistagastronomica/" style="color:#fbf9f1;text-decoration:none">Instagram</a></div>'
     . '</td></tr>'
     . '</table></td></tr></table></body></html>';
   
